@@ -1,0 +1,309 @@
+<!DOCTYPE html>
+
+<html lang="en"><head>
+<meta charset="utf-8"/>
+<meta content="width=device-width, initial-scale=1.0" name="viewport"/>
+<title>SafeVault AI - Assistant</title>
+<script src="https://cdn.tailwindcss.com?plugins=forms,container-queries"></script>
+<link href="https://fonts.googleapis.com/css2?family=Inter:wght@400;500;600;700;800&amp;family=Material+Symbols+Outlined:wght,FILL@100..700,0..1&amp;display=swap" rel="stylesheet"/>
+<script id="tailwind-config">
+        tailwind.config = {
+            darkMode: "class",
+            theme: {
+                extend: {
+                    "colors": {
+                        "on-primary-container": "#cacfff",
+                        "tertiary-container": "#805000",
+                        "primary-fixed-dim": "#bac3ff",
+                        "on-tertiary": "#ffffff",
+                        "surface-container-lowest": "#ffffff",
+                        "surface-bright": "#f8f9ff",
+                        "on-background": "#121c2a",
+                        "primary": "#3f51b5",
+                        "inverse-on-surface": "#eaf1ff",
+                        "error": "#ba1a1a",
+                        "on-primary": "#ffffff",
+                        "on-tertiary-fixed": "#2a1700",
+                        "surface-variant": "#d9e3f6",
+                        "on-secondary": "#ffffff",
+                        "secondary-container": "#6cf8bb",
+                        "primary-fixed": "#dee0ff",
+                        "on-surface-variant": "#454652",
+                        "on-secondary-fixed": "#002113",
+                        "surface": "#f8f9ff",
+                        "surface-dim": "#d0dbed",
+                        "tertiary": "#603b00",
+                        "surface-container-low": "#eff4ff",
+                        "surface-container": "#e6eeff",
+                        "secondary-fixed-dim": "#4edea3",
+                        "on-surface": "#121c2a",
+                        "secondary-fixed": "#6ffbbe",
+                        "on-secondary-fixed-variant": "#005236",
+                        "background": "#f8f9ff",
+                        "on-tertiary-container": "#ffc988",
+                        "on-error-container": "#93000a",
+                        "on-error": "#ffffff",
+                        "secondary": "#006c49",
+                        "surface-container-highest": "#d9e3f6",
+                        "inverse-primary": "#bac3ff",
+                        "tertiary-fixed-dim": "#ffb95f",
+                        "outline-variant": "#c5c5d4",
+                        "on-primary-fixed": "#00105c",
+                        "surface-container-high": "#dee9fc",
+                        "on-primary-fixed-variant": "#293ca0",
+                        "on-tertiary-fixed-variant": "#653e00",
+                        "inverse-surface": "#27313f",
+                        "surface-tint": "#4355b9",
+                        "tertiary-fixed": "#ffddb8",
+                        "primary-container": "#3f51b5",
+                        "outline": "#757684",
+                        "on-secondary-container": "#00714d",
+                        "error-container": "#ffdad6"
+                    },
+                    "borderRadius": {
+                        "DEFAULT": "0.25rem",
+                        "lg": "0.5rem",
+                        "xl": "0.75rem",
+                        "2xl": "1rem",
+                        "3xl": "1.5rem",
+                        "full": "9999px"
+                    },
+                    "spacing": {
+                        "stack-lg": "32px",
+                        "stack-sm": "8px",
+                        "safe-area-bottom": "34px",
+                        "container-margin": "24px",
+                        "stack-md": "16px",
+                        "gutter": "16px"
+                    },
+                    "fontFamily": {
+                        "headline": ["Inter", "sans-serif"],
+                        "body": ["Inter", "sans-serif"]
+                    }
+                },
+            },
+        }
+    </script>
+<style>
+        .material-symbols-outlined {
+            font-variation-settings: 'FILL' 0, 'wght' 400, 'GRAD' 0, 'opsz' 24;
+        }
+        .glass {
+            background: rgba(255, 255, 255, 0.6);
+            backdrop-filter: blur(12px);
+            -webkit-backdrop-filter: blur(12px);
+        }
+        .orb-glow {
+            filter: blur(60px);
+            animation: pulse-glow 6s infinite ease-in-out;
+        }
+        @keyframes pulse-glow {
+            0%, 100% { opacity: 0.2; transform: scale(1); }
+            50% { opacity: 0.4; transform: scale(1.1); }
+        }
+        .waveform-bar {
+            animation: wave 1.2s infinite ease-in-out;
+        }
+        @keyframes wave {
+            0%, 100% { height: 6px; }
+            50% { height: 24px; }
+        }
+        .stagger-1 { animation-delay: 0.1s; }
+        .stagger-2 { animation-delay: 0.2s; }
+        .stagger-3 { animation-delay: 0.3s; }
+        .stagger-4 { animation-delay: 0.4s; }
+        
+        .no-scrollbar::-webkit-scrollbar { display: none; }
+        .no-scrollbar { -ms-overflow-style: none; scrollbar-width: none; }
+
+        body {
+            min-height: 100dvh;
+            background: radial-gradient(circle at top right, #f0f4ff, #f8f9ff 40%);
+        }
+    </style>
+</head>
+<body class="text-on-background font-body bg-background flex flex-col overflow-hidden">
+<!-- Premium Header -->
+<header class="fixed top-0 left-0 w-full z-50 px-container-margin py-4 flex justify-between items-center bg-white/50 backdrop-blur-md border-b border-outline-variant/20">
+<div class="flex items-center gap-3">
+<div class="p-1.5 bg-primary/10 rounded-xl">
+<span class="material-symbols-outlined text-primary text-2xl font-bold">shield_with_heart</span>
+</div>
+<div>
+<h1 class="text-lg font-bold text-primary tracking-tight">SafeVault AI</h1>
+<p class="text-[10px] uppercase tracking-widest text-outline font-semibold">Premium Assistant</p>
+</div>
+</div>
+<div class="flex items-center gap-2">
+<button class="w-10 h-10 rounded-full flex items-center justify-center text-outline hover:bg-surface-container-low transition-colors relative">
+<span class="material-symbols-outlined">notifications</span>
+<span class="absolute top-2.5 right-2.5 w-2 h-2 bg-error rounded-full border-2 border-white"></span>
+</button>
+<div class="w-10 h-10 rounded-full border-2 border-white shadow-sm overflow-hidden ring-1 ring-outline-variant/20">
+<img alt="User profile" class="w-full h-full object-cover" src="https://lh3.googleusercontent.com/aida-public/AB6AXuBRFu5aWhAfrZTZ-hiLTeao5W4Hx7nlyXQGW87H7FNuHmaOEOePxbTDlPIdjLYPHYdpj0DZ2GiV3c2Hy0cPIFiLE2TjkK5AYsiY9ITIaB4nbNpMnfJJ8OCdpk4ZEllK6uJtbTt7gYloQkBYsuV6YDGsz3nRti2pyDXwlQhzeH0xZh9wzlS-uO3shq_0-U33KUVbDtoN0L5IWE1rUJ7z-Gy2XGoNYvGD-QnpZ1aMaZ9n1P5cdNAeq8Xs"/>
+</div>
+</div>
+</header>
+<!-- Main Content Canvas -->
+<main class="flex-1 flex flex-col pt-24 pb-32 px-container-margin max-w-2xl mx-auto w-full relative">
+<!-- Atmospheric Background Glow -->
+<div class="absolute inset-0 pointer-events-none overflow-hidden -z-10">
+<div class="orb-glow absolute -top-20 -left-20 w-80 h-80 bg-primary/10 rounded-full"></div>
+<div class="orb-glow absolute bottom-40 -right-20 w-96 h-96 bg-secondary/5 rounded-full" style="animation-delay: -3s;"></div>
+</div>
+<!-- Chat History -->
+<div class="flex-1 overflow-y-auto no-scrollbar py-4 space-y-8" id="chat-history">
+<!-- AI Welcome Message -->
+<div class="flex flex-col gap-2 items-start max-w-[90%]">
+<div class="glass px-5 py-4 rounded-3xl rounded-tl-lg border border-white/40 shadow-[0_4px_20px_rgba(0,0,0,0.03)]">
+<p class="text-on-surface leading-relaxed text-[15px]">Good afternoon, Alex. How can I help you manage your secure documents today?</p>
+</div>
+<div class="flex items-center gap-2 px-2">
+<div class="w-1.5 h-1.5 bg-primary/40 rounded-full"></div>
+<span class="text-outline font-medium text-[11px] uppercase tracking-wider">AI Assistant • 2:14 PM</span>
+</div>
+</div>
+<!-- Elegant Suggestions -->
+<div class="flex flex-wrap gap-2 pt-2">
+<button class="bg-white/60 hover:bg-white border border-outline-variant/30 px-5 py-2.5 rounded-2xl text-[13px] text-primary font-semibold shadow-sm transition-all hover:shadow-md hover:-translate-y-0.5 active:translate-y-0">
+                    'Find my 10th marksheet'
+                </button>
+<button class="bg-white/60 hover:bg-white border border-outline-variant/30 px-5 py-2.5 rounded-2xl text-[13px] text-primary font-semibold shadow-sm transition-all hover:shadow-md hover:-translate-y-0.5 active:translate-y-0">
+                    'Share my passport'
+                </button>
+<button class="bg-white/60 hover:bg-white border border-outline-variant/30 px-5 py-2.5 rounded-2xl text-[13px] text-primary font-semibold shadow-sm transition-all hover:shadow-md hover:-translate-y-0.5 active:translate-y-0">
+                    'Show insurance docs'
+                </button>
+</div>
+<!-- Result Display -->
+<div class="animate-in fade-in slide-in-from-bottom-6 duration-700 flex flex-col gap-4 items-start w-full">
+<div class="w-full space-y-4">
+<div class="glass p-5 rounded-3xl rounded-tl-lg border border-white/40 shadow-sm">
+<p class="text-on-surface leading-relaxed text-[15px]">I've found your primary identification document.</p>
+</div>
+<!-- Upgraded Premium Document Card -->
+<div class="group relative bg-white rounded-3xl p-1.5 border border-outline-variant/30 shadow-[0_8px_30px_rgb(0,0,0,0.06)] overflow-hidden transition-all hover:shadow-[0_12px_40px_rgb(0,0,0,0.08)]">
+<div class="flex gap-4 p-4">
+<div class="relative flex-shrink-0 w-20 h-24 bg-gradient-to-br from-primary/10 to-primary/5 rounded-2xl flex items-center justify-center border border-primary/5">
+<span class="material-symbols-outlined text-primary text-4xl">badge</span>
+<div class="absolute -bottom-1 -right-1 bg-white p-1 rounded-full shadow-sm">
+<span class="material-symbols-outlined text-secondary text-sm font-bold">verified</span>
+</div>
+</div>
+<div class="flex-1 flex flex-col justify-center py-1">
+<div class="flex justify-between items-start mb-1">
+<h3 class="font-bold text-on-surface text-base leading-tight truncate pr-4">Passport_Alex_2024.pdf</h3>
+<span class="inline-flex items-center px-2 py-0.5 rounded-md bg-secondary/10 text-secondary text-[9px] font-extrabold uppercase tracking-widest border border-secondary/20">
+                                        Verified
+                                    </span>
+</div>
+<div class="flex flex-col gap-0.5 text-outline text-[12px]">
+<span class="flex items-center gap-1">
+<span class="material-symbols-outlined text-[14px]">calendar_today</span>
+                                        Updated 2 months ago
+                                    </span>
+<span class="flex items-center gap-1">
+<span class="material-symbols-outlined text-[14px]">data_usage</span>
+                                        1.2 MB • PDF Document
+                                    </span>
+</div>
+</div>
+</div>
+<div class="flex gap-1 p-1.5 mt-1 border-t border-outline-variant/10">
+<button class="flex-1 bg-primary text-white py-3 rounded-2xl font-bold text-[13px] flex items-center justify-center gap-2 hover:opacity-95 transition-all active:scale-[0.98]">
+<span class="material-symbols-outlined text-[18px]">visibility</span>
+                                View Securely
+                            </button>
+<button class="w-14 h-12 border border-outline-variant/30 text-on-surface-variant flex items-center justify-center rounded-2xl hover:bg-surface-container-low transition-colors active:scale-95">
+<span class="material-symbols-outlined">share</span>
+</button>
+</div>
+</div>
+</div>
+</div>
+</div>
+<!-- Modern AI Prompt Zone -->
+<div class="fixed bottom-24 left-0 w-full px-container-margin z-40 pointer-events-none">
+<div class="max-w-2xl mx-auto w-full pointer-events-auto">
+<!-- Voice Interaction State -->
+<div class="hidden flex flex-col items-center justify-center mb-6" id="voice-ui">
+<div class="relative w-24 h-24 flex items-center justify-center">
+<div class="absolute inset-0 bg-primary/20 rounded-full orb-glow scale-150"></div>
+<div class="flex items-center gap-1 h-8">
+<div class="waveform-bar w-1.5 bg-primary rounded-full stagger-1"></div>
+<div class="waveform-bar w-1.5 bg-primary rounded-full stagger-2"></div>
+<div class="waveform-bar w-1.5 bg-primary rounded-full stagger-3"></div>
+<div class="waveform-bar w-1.5 bg-primary rounded-full stagger-4"></div>
+<div class="waveform-bar w-1.5 bg-primary rounded-full stagger-2"></div>
+<div class="waveform-bar w-1.5 bg-primary rounded-full stagger-1"></div>
+</div>
+</div>
+<p class="text-primary font-bold text-xs uppercase tracking-[0.2em] mt-4 animate-pulse">Encrypted Listening...</p>
+</div>
+<!-- Main Prompt Bar -->
+<div class="bg-white rounded-[32px] p-2 border border-outline-variant/30 flex items-center gap-1 shadow-[0_12px_48px_rgba(0,0,0,0.12)]">
+<button class="w-12 h-12 rounded-full flex items-center justify-center text-outline hover:bg-surface-container-low transition-all" id="toggle-input">
+<span class="material-symbols-outlined text-[22px]" id="input-mode-icon">keyboard</span>
+</button>
+<div class="flex-1 h-12 flex items-center">
+<input class="w-full bg-transparent border-none focus:ring-0 text-on-surface font-medium text-[15px] px-2 placeholder:text-outline/50" placeholder="Ask SafeVault AI..." type="text"/>
+</div>
+<button class="w-12 h-12 bg-primary rounded-full flex items-center justify-center text-white shadow-lg active:scale-90 transition-all hover:bg-primary/90" id="mic-trigger">
+<span class="material-symbols-outlined text-[24px]">mic</span>
+</button>
+</div>
+</div>
+</div>
+</main>
+<!-- Bottom Navigation Bar -->
+<nav class="fixed bottom-0 left-0 w-full z-50 flex justify-around items-center px-4 pb-safe-area-bottom pt-3 bg-white/80 backdrop-blur-xl border-t border-outline-variant/10">
+<a class="flex flex-col items-center gap-1 text-outline hover:text-primary transition-colors px-4 py-1" href="#">
+<span class="material-symbols-outlined">home</span>
+<span class="text-[10px] font-bold uppercase tracking-wider">Home</span>
+</a>
+<a class="flex flex-col items-center gap-1 text-outline hover:text-primary transition-colors px-4 py-1" href="#">
+<span class="material-symbols-outlined">folder_managed</span>
+<span class="text-[10px] font-bold uppercase tracking-wider">Vault</span>
+</a>
+<a class="flex flex-col items-center gap-1 text-primary relative px-4 py-1 group" href="#">
+<div class="absolute -top-1 w-12 h-0.5 bg-primary rounded-full"></div>
+<span class="material-symbols-outlined font-bold">smart_toy</span>
+<span class="text-[10px] font-bold uppercase tracking-wider">AI Scan</span>
+</a>
+<a class="flex flex-col items-center gap-1 text-outline hover:text-primary transition-colors px-4 py-1" href="#">
+<span class="material-symbols-outlined">account_circle</span>
+<span class="text-[10px] font-bold uppercase tracking-wider">Profile</span>
+</a>
+</nav>
+<script>
+        const micTrigger = document.getElementById('mic-trigger');
+        const voiceUI = document.getElementById('voice-ui');
+        const chatHistory = document.getElementById('chat-history');
+        const toggleInput = document.getElementById('toggle-input');
+        const modeIcon = document.getElementById('input-mode-icon');
+        let isListening = false;
+
+        micTrigger.addEventListener('click', () => {
+            isListening = !isListening;
+            if (isListening) {
+                voiceUI.classList.remove('hidden');
+                chatHistory.classList.add('opacity-30', 'blur-md', 'scale-[0.98]');
+                micTrigger.classList.replace('bg-primary', 'bg-error');
+                micTrigger.innerHTML = '<span class="material-symbols-outlined">stop</span>';
+            } else {
+                voiceUI.classList.add('hidden');
+                chatHistory.classList.remove('opacity-30', 'blur-md', 'scale-[0.98]');
+                micTrigger.classList.replace('bg-error', 'bg-primary');
+                micTrigger.innerHTML = '<span class="material-symbols-outlined">mic</span>';
+            }
+        });
+
+        toggleInput.addEventListener('click', () => {
+            if (modeIcon.innerText === 'keyboard') {
+                modeIcon.innerText = 'attachment';
+            } else {
+                modeIcon.innerText = 'keyboard';
+            }
+        });
+    </script>
+</body></html>

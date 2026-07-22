@@ -1,0 +1,334 @@
+<!DOCTYPE html>
+
+<html class="light" lang="en"><head>
+<meta charset="utf-8"/>
+<meta content="width=device-width, initial-scale=1.0, viewport-fit=cover" name="viewport"/>
+<title>SafeVault AI - Secure Dashboard</title>
+<script src="https://cdn.tailwindcss.com?plugins=forms,container-queries"></script>
+<link href="https://fonts.googleapis.com/css2?family=Inter:wght@400;500;600;700;800&amp;display=swap" rel="stylesheet"/>
+<link href="https://fonts.googleapis.com/css2?family=Material+Symbols+Outlined:wght,FILL@100..700,0..1&amp;display=swap" rel="stylesheet"/>
+<link href="https://fonts.googleapis.com/css2?family=Material+Symbols+Outlined:wght,FILL@100..700,0..1&amp;display=swap" rel="stylesheet"/>
+<script id="tailwind-config">
+      tailwind.config = {
+        darkMode: "class",
+        theme: {
+          extend: {
+            "colors": {
+                    "on-error": "#ffffff",
+                    "on-surface-variant": "#454652",
+                    "surface-container-high": "#dee9fc",
+                    "surface-container": "#e6eeff",
+                    "outline": "#757684",
+                    "inverse-surface": "#27313f",
+                    "on-secondary": "#ffffff",
+                    "on-secondary-fixed-variant": "#005236",
+                    "surface-container-highest": "#d9e3f6",
+                    "background": "#f8f9ff",
+                    "surface-tint": "#4355b9",
+                    "surface-container-low": "#eff4ff",
+                    "on-tertiary-container": "#ffc988",
+                    "primary-fixed-dim": "#bac3ff",
+                    "error-container": "#ffdad6",
+                    "on-background": "#121c2a",
+                    "surface-bright": "#f8f9ff",
+                    "surface-dim": "#d0dbed",
+                    "on-primary-container": "#cacfff",
+                    "tertiary-fixed": "#ffddb8",
+                    "on-secondary-fixed": "#002113",
+                    "on-surface": "#121c2a",
+                    "secondary-fixed": "#6ffbbe",
+                    "secondary": "#006c49",
+                    "on-tertiary-fixed": "#2a1700",
+                    "on-primary-fixed-variant": "#293ca0",
+                    "surface-container-lowest": "#ffffff",
+                    "on-primary-fixed": "#00105c",
+                    "error": "#ba1a1a",
+                    "secondary-fixed-dim": "#4edea3",
+                    "primary-container": "#3f51b5",
+                    "on-primary": "#ffffff",
+                    "on-error-container": "#93000a",
+                    "primary-fixed": "#dee0ff",
+                    "outline-variant": "#c5c5d4",
+                    "surface-variant": "#d9e3f6",
+                    "on-secondary-container": "#00714d",
+                    "inverse-on-surface": "#eaf1ff",
+                    "surface": "#f8f9ff",
+                    "on-tertiary-fixed-variant": "#653e00",
+                    "primary": "#24389c",
+                    "tertiary": "#603b00",
+                    "tertiary-container": "#805000",
+                    "tertiary-fixed-dim": "#ffb95f",
+                    "inverse-primary": "#bac3ff",
+                    "on-tertiary": "#ffffff",
+                    "secondary-container": "#6cf8bb"
+            },
+            "borderRadius": {
+                    "DEFAULT": "0.25rem",
+                    "lg": "0.5rem",
+                    "xl": "0.75rem",
+                    "full": "9999px"
+            },
+            "spacing": {
+                    "container-margin": "24px",
+                    "gutter": "16px",
+                    "stack-sm": "8px",
+                    "stack-md": "16px",
+                    "safe-area-bottom": "34px",
+                    "stack-lg": "32px"
+            },
+            "fontFamily": {
+                    "headline-md": ["Inter"],
+                    "body-md": ["Inter"],
+                    "body-lg": ["Inter"],
+                    "headline-lg-mobile": ["Inter"],
+                    "label-md": ["Inter"],
+                    "label-sm": ["Inter"],
+                    "headline-lg": ["Inter"]
+            },
+            "fontSize": {
+                    "headline-md": ["24px", {"lineHeight": "32px", "letterSpacing": "-0.01em", "fontWeight": "600"}],
+                    "body-md": ["16px", {"lineHeight": "24px", "fontWeight": "400"}],
+                    "body-lg": ["18px", {"lineHeight": "28px", "fontWeight": "400"}],
+                    "headline-lg-mobile": ["28px", {"lineHeight": "34px", "letterSpacing": "-0.02em", "fontWeight": "700"}],
+                    "label-md": ["14px", {"lineHeight": "20px", "letterSpacing": "0.01em", "fontWeight": "500"}],
+                    "label-sm": ["12px", {"lineHeight": "16px", "fontWeight": "600"}],
+                    "headline-lg": ["32px", {"lineHeight": "40px", "letterSpacing": "-0.02em", "fontWeight": "700"}]
+            }
+          },
+        },
+      }
+    </script>
+<style>
+        body { font-family: 'Inter', sans-serif; -webkit-font-smoothing: antialiased; }
+        .glass-panel {
+            background: rgba(255, 255, 255, 0.7);
+            backdrop-filter: blur(20px);
+            -webkit-backdrop-filter: blur(20px);
+        }
+        .hide-scrollbar::-webkit-scrollbar { display: none; }
+        .hide-scrollbar { -ms-overflow-style: none; scrollbar-width: none; }
+        
+        .secure-pulse {
+            animation: pulse-ring 3s cubic-bezier(0.455, 0.03, 0.515, 0.955) infinite;
+        }
+        @keyframes pulse-ring {
+            0% { transform: scale(.8); opacity: 0.5; }
+            50% { transform: scale(1); opacity: 0.3; }
+            100% { transform: scale(.8); opacity: 0.5; }
+        }
+    </style>
+</head>
+<body class="bg-background text-on-surface min-h-screen pb-32">
+<!-- Top App Bar -->
+<header class="fixed top-0 left-0 w-full z-50 flex justify-between items-center px-container-margin py-stack-sm bg-surface/70 backdrop-blur-xl border-b border-outline-variant/30">
+<div class="flex items-center gap-3">
+<div class="w-10 h-10 rounded-full bg-primary-container flex items-center justify-center overflow-hidden border-2 border-primary/20">
+<img class="w-full h-full object-cover" data-alt="A clean, professional headshot of a young professional man with a friendly expression, set against a soft-focus office background with cool blue and white tones. The lighting is high-key and modern, reflecting a premium digital sanctuary aesthetic. The image is crisp and centers on the face for use as a UI avatar profile." src="https://lh3.googleusercontent.com/aida-public/AB6AXuDGrirzY86lVsmyRqVXRT71q25Qo-LMLOocKEfNy-ztX-mPtDAR9W17RO_q2cSgtF-gp8jzNE2jLGyZkgwjk4KIRSnsNPsc39vVIbJByxl1iG0M_ulmE6JHbjqENBBVcHwGJZtPcgciIA2ynthpKGu33-16l9DwigC5cZqraMtfufTjEbCt6RPBXrQ65LvaCN_RQOYgYLEv-c43BPrpsLtjYKFQ7FVJmpY01mexncLANVsz1HFbflBG"/>
+</div>
+<span class="font-headline-md text-headline-md-mobile font-bold text-primary">SafeVault AI</span>
+</div>
+<button class="w-10 h-10 flex items-center justify-center rounded-full bg-surface-container hover:opacity-80 transition-opacity">
+<span class="material-symbols-outlined text-primary">notifications</span>
+</button>
+</header>
+<main class="pt-24 px-container-margin space-y-stack-lg">
+<!-- Welcome & Security Status -->
+<section class="space-y-stack-md">
+<div>
+<h1 class="font-headline-lg-mobile text-headline-lg-mobile text-on-surface">Good morning, Alex</h1>
+<p class="font-body-md text-body-md text-on-surface-variant">Your digital sanctuary is secure.</p>
+</div>
+<!-- Security Badge -->
+<div class="relative overflow-hidden bg-primary px-6 py-5 rounded-[24px] shadow-lg flex items-center justify-between group">
+<div class="relative z-10 flex items-center gap-4">
+<div class="relative">
+<div class="absolute inset-0 bg-secondary-container/30 rounded-full secure-pulse"></div>
+<div class="relative w-12 h-12 bg-secondary-container rounded-full flex items-center justify-center">
+<span class="material-symbols-outlined text-secondary text-[28px]" style="font-variation-settings: 'FILL' 1;">verified_user</span>
+</div>
+</div>
+<div>
+<p class="font-label-sm text-label-sm text-secondary-container uppercase tracking-wider">Security Status</p>
+<h2 class="font-headline-md text-headline-md-mobile text-white leading-tight">Vault is Locked &amp; Encrypted</h2>
+</div>
+</div>
+<div class="hidden md:block opacity-20 absolute -right-4 -bottom-4">
+<span class="material-symbols-outlined text-[120px] text-white">shield</span>
+</div>
+</div>
+</section>
+<!-- Stats Overview -->
+<section class="grid grid-cols-1 md:grid-cols-3 gap-gutter">
+<div class="bg-surface-container-lowest p-stack-md rounded-[24px] border border-outline-variant/30 shadow-sm flex items-center gap-4">
+<div class="w-12 h-12 bg-surface-container-high rounded-2xl flex items-center justify-center">
+<span class="material-symbols-outlined text-primary">description</span>
+</div>
+<div>
+<p class="font-label-md text-label-md text-on-surface-variant">Total Documents</p>
+<p class="font-headline-md text-headline-md text-on-surface">14</p>
+</div>
+</div>
+<div class="bg-surface-container-lowest p-stack-md rounded-[24px] border border-outline-variant/30 shadow-sm flex items-center gap-4">
+<div class="w-12 h-12 bg-surface-container-low rounded-2xl flex items-center justify-center text-secondary">
+<span class="material-symbols-outlined" style="font-variation-settings: 'FILL' 1;">bolt</span>
+</div>
+<div>
+<p class="font-label-md text-label-md text-on-surface-variant">AI Insights</p>
+<p class="font-headline-md text-headline-md text-on-surface">03 Pending</p>
+</div>
+</div>
+</section>
+<!-- Quick Access Horizontal Scroll -->
+<section class="space-y-stack-md">
+<div class="flex items-center justify-between">
+<h3 class="font-headline-md text-headline-md-mobile text-on-surface">Quick Access</h3>
+<button class="font-label-md text-label-md text-primary">View All</button>
+</div>
+<div class="flex overflow-x-auto gap-gutter hide-scrollbar -mx-container-margin px-container-margin pb-4">
+<!-- Aadhaar Card -->
+<div class="min-w-[280px] bg-white p-5 rounded-[24px] border border-outline-variant/30 shadow-sm flex flex-col justify-between h-44 active:scale-[0.98] transition-transform">
+<div class="flex justify-between items-start">
+<div class="w-10 h-10 bg-surface-container-low rounded-xl flex items-center justify-center">
+<span class="material-symbols-outlined text-primary">id_card</span>
+</div>
+<span class="bg-secondary-container/20 text-on-secondary-container px-3 py-1 rounded-full text-[10px] font-bold uppercase tracking-tight">Verified</span>
+</div>
+<div>
+<p class="font-label-md text-label-md text-on-surface-variant">Government ID</p>
+<p class="font-body-lg text-body-lg font-semibold text-on-surface">Aadhaar</p>
+</div>
+</div>
+<!-- PAN Card -->
+<div class="min-w-[280px] bg-white p-5 rounded-[24px] border border-outline-variant/30 shadow-sm flex flex-col justify-between h-44 active:scale-[0.98] transition-transform">
+<div class="flex justify-between items-start">
+<div class="w-10 h-10 bg-surface-container-low rounded-xl flex items-center justify-center">
+<span class="material-symbols-outlined text-primary">credit_card</span>
+</div>
+<span class="bg-secondary-container/20 text-on-secondary-container px-3 py-1 rounded-full text-[10px] font-bold uppercase tracking-tight">Verified</span>
+</div>
+<div>
+<p class="font-label-md text-label-md text-on-surface-variant">Tax Identification</p>
+<p class="font-body-lg text-body-lg font-semibold text-on-surface">PAN</p>
+</div>
+</div>
+<!-- Passport Card -->
+<div class="min-w-[280px] bg-white p-5 rounded-[24px] border border-outline-variant/30 shadow-sm flex flex-col justify-between h-44 active:scale-[0.98] transition-transform">
+<div class="flex justify-between items-start">
+<div class="w-10 h-10 bg-surface-container-low rounded-xl flex items-center justify-center">
+<span class="material-symbols-outlined text-primary">travel_explore</span>
+</div>
+<span class="bg-secondary-container/20 text-on-secondary-container px-3 py-1 rounded-full text-[10px] font-bold uppercase tracking-tight">Verified</span>
+</div>
+<div>
+<p class="font-label-md text-label-md text-on-surface-variant">Travel Document</p>
+<p class="font-body-lg text-body-lg font-semibold text-on-surface">Passport</p>
+</div>
+</div>
+</div>
+</section>
+<!-- Recent Activity -->
+<section class="space-y-stack-md">
+<h3 class="font-headline-md text-headline-md-mobile text-on-surface">Recent Activity</h3>
+<div class="bg-surface-container-lowest rounded-[24px] border border-outline-variant/30 overflow-hidden shadow-sm">
+<div class="divide-y divide-outline-variant/10">
+<div class="p-stack-md flex items-center justify-between hover:bg-surface-container-low transition-colors cursor-pointer group">
+<div class="flex items-center gap-4">
+<div class="w-12 h-12 bg-error-container/30 rounded-2xl flex items-center justify-center text-error">
+<span class="material-symbols-outlined">picture_as_pdf</span>
+</div>
+<div>
+<p class="font-body-md text-body-md font-semibold text-on-surface">Rent_Agreement_2024.pdf</p>
+<p class="font-label-sm text-label-sm text-on-surface-variant">Uploaded • 2 hours ago</p>
+</div>
+</div>
+<span class="material-symbols-outlined text-outline group-hover:text-primary transition-colors">chevron_right</span>
+</div>
+<div class="p-stack-md flex items-center justify-between hover:bg-surface-container-low transition-colors cursor-pointer group">
+<div class="flex items-center gap-4">
+<div class="w-12 h-12 bg-primary-container/10 rounded-2xl flex items-center justify-center text-primary">
+<span class="material-symbols-outlined">image</span>
+</div>
+<div>
+<p class="font-body-md text-body-md font-semibold text-on-surface">Driving_License_Scan.jpg</p>
+<p class="font-label-sm text-label-sm text-on-surface-variant">Viewed • Yesterday</p>
+</div>
+</div>
+<span class="material-symbols-outlined text-outline group-hover:text-primary transition-colors">chevron_right</span>
+</div>
+<div class="p-stack-md flex items-center justify-between hover:bg-surface-container-low transition-colors cursor-pointer group">
+<div class="flex items-center gap-4">
+<div class="w-12 h-12 bg-surface-container-high rounded-2xl flex items-center justify-center text-on-surface-variant">
+<span class="material-symbols-outlined">description</span>
+</div>
+<div>
+<p class="font-body-md text-body-md font-semibold text-on-surface">Investment_Portfolio.pdf</p>
+<p class="font-label-sm text-label-sm text-on-surface-variant">Shared • 3 days ago</p>
+</div>
+</div>
+<span class="material-symbols-outlined text-outline group-hover:text-primary transition-colors">chevron_right</span>
+</div>
+</div>
+</div>
+</section>
+</main>
+<!-- Floating AI Shortcut Bar -->
+<div class="fixed bottom-24 left-0 w-full px-container-margin z-40">
+<div class="glass-panel max-w-lg mx-auto border border-white/40 shadow-2xl rounded-[100px] flex items-center p-2 group focus-within:ring-2 focus-within:ring-primary/40 transition-all duration-300">
+<div class="w-10 h-10 bg-primary rounded-full flex items-center justify-center text-white shrink-0 shadow-md">
+<span class="material-symbols-outlined text-[20px]">smart_toy</span>
+</div>
+<input class="flex-1 bg-transparent border-none focus:ring-0 text-on-surface font-body-md px-4 placeholder:text-on-surface-variant/50" placeholder="Ask SafeVault about your docs..." type="text"/>
+<button class="p-2 text-primary">
+<span class="material-symbols-outlined">mic</span>
+</button>
+</div>
+</div>
+<!-- Bottom Navigation Bar -->
+<nav class="fixed bottom-0 left-0 w-full z-50 flex justify-around items-center px-4 pb-safe-area-bottom pt-stack-sm bg-surface/80 backdrop-blur-xl border-t border-outline-variant/20 shadow-lg">
+<a class="flex flex-col items-center justify-center text-primary font-bold transition-all duration-200 scale-[0.95]" href="#">
+<span class="material-symbols-outlined" style="font-variation-settings: 'FILL' 1;">home</span>
+<span class="font-label-sm text-label-sm mt-1">Home</span>
+</a>
+<a class="flex flex-col items-center justify-center text-on-surface-variant hover:bg-surface-container-low transition-all p-2 rounded-xl" href="#">
+<span class="material-symbols-outlined">folder_open</span>
+<span class="font-label-sm text-label-sm mt-1">Vault</span>
+</a>
+<div class="relative -mt-8">
+<button class="w-14 h-14 bg-primary text-white rounded-full shadow-lg flex items-center justify-center active:scale-95 transition-transform">
+<span class="material-symbols-outlined text-[32px]">add</span>
+</button>
+</div>
+<a class="flex flex-col items-center justify-center text-on-surface-variant hover:bg-surface-container-low transition-all p-2 rounded-xl" href="#">
+<span class="material-symbols-outlined">smart_toy</span>
+<span class="font-label-sm text-label-sm mt-1">AI Scan</span>
+</a>
+<a class="flex flex-col items-center justify-center text-on-surface-variant hover:bg-surface-container-low transition-all p-2 rounded-xl" href="#">
+<span class="material-symbols-outlined">person</span>
+<span class="font-label-sm text-label-sm mt-1">Profile</span>
+</a>
+</nav>
+<script>
+        // Micro-interaction for cards
+        document.querySelectorAll('a, button, .cursor-pointer').forEach(el => {
+            el.addEventListener('mousedown', () => {
+                el.style.transform = 'scale(0.97)';
+            });
+            el.addEventListener('mouseup', () => {
+                el.style.transform = '';
+            });
+            el.addEventListener('mouseleave', () => {
+                el.style.transform = '';
+            });
+        });
+
+        // Search bar focus effect
+        const searchInput = document.querySelector('input');
+        const searchContainer = searchInput.parentElement;
+        searchInput.addEventListener('focus', () => {
+            searchContainer.classList.add('ring-2', 'ring-primary/20', 'bg-white/90');
+        });
+        searchInput.addEventListener('blur', () => {
+            searchContainer.classList.remove('ring-2', 'ring-primary/20', 'bg-white/90');
+        });
+    </script>
+</body></html>

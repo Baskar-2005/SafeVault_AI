@@ -1,0 +1,299 @@
+<!DOCTYPE html>
+
+<html class="light" lang="en"><head>
+<meta charset="utf-8"/>
+<meta content="width=device-width, initial-scale=1.0" name="viewport"/>
+<title>SafeVault AI - Smart Search</title>
+<script src="https://cdn.tailwindcss.com?plugins=forms,container-queries"></script>
+<link href="https://fonts.googleapis.com/css2?family=Inter:wght@400;500;600;700;800&amp;family=Material+Symbols+Outlined:wght,FILL@100..700,0..1&amp;display=swap" rel="stylesheet"/>
+<link href="https://fonts.googleapis.com/css2?family=Material+Symbols+Outlined:wght,FILL@100..700,0..1&amp;display=swap" rel="stylesheet"/>
+<link href="https://fonts.googleapis.com/css2?family=Inter:wght@100..900&amp;display=swap" rel="stylesheet"/>
+<style>
+        .material-symbols-outlined {
+            font-variation-settings: 'FILL' 0, 'wght' 400, 'GRAD' 0, 'opsz' 24;
+            display: inline-block;
+            line-height: 1;
+            text-transform: none;
+            letter-spacing: normal;
+            word-wrap: normal;
+            white-space: nowrap;
+            direction: ltr;
+        }
+        .glass-card {
+            background: rgba(255, 255, 255, 0.7);
+            backdrop-filter: blur(20px);
+            -webkit-backdrop-filter: blur(20px);
+            border: 1px solid rgba(229, 231, 235, 0.5);
+        }
+        .search-pulse {
+            animation: pulse-border 2s cubic-bezier(0.4, 0, 0.6, 1) infinite;
+        }
+        @keyframes pulse-border {
+            0%, 100% { border-color: rgba(36, 56, 156, 0.1); }
+            50% { border-color: rgba(36, 56, 156, 0.5); }
+        }
+        .highlight {
+            background-color: rgba(108, 248, 187, 0.4);
+            border-radius: 2px;
+            padding: 0 2px;
+            font-weight: 600;
+        }
+        body {
+            overscroll-behavior-y: contain;
+        }
+    </style>
+<script id="tailwind-config">
+        tailwind.config = {
+          darkMode: "class",
+          theme: {
+            extend: {
+              "colors": {
+                      "surface": "#f8f9ff",
+                      "on-error-container": "#93000a",
+                      "on-surface-variant": "#454652",
+                      "tertiary": "#603b00",
+                      "surface-container-highest": "#d9e3f6",
+                      "on-secondary-container": "#00714d",
+                      "tertiary-container": "#805000",
+                      "surface-bright": "#f8f9ff",
+                      "on-primary": "#ffffff",
+                      "on-secondary-fixed": "#002113",
+                      "inverse-primary": "#bac3ff",
+                      "on-primary-container": "#cacfff",
+                      "background": "#f8f9ff",
+                      "on-tertiary-fixed-variant": "#653e00",
+                      "on-tertiary": "#ffffff",
+                      "on-surface": "#121c2a",
+                      "surface-dim": "#d0dbed",
+                      "inverse-surface": "#27313f",
+                      "primary": "#24389c",
+                      "surface-container-lowest": "#ffffff",
+                      "surface-container-low": "#eff4ff",
+                      "surface-container-high": "#dee9fc",
+                      "surface-tint": "#4355b9",
+                      "on-tertiary-fixed": "#2a1700",
+                      "on-primary-fixed-variant": "#293ca0",
+                      "secondary": "#006c49",
+                      "outline": "#757684",
+                      "secondary-fixed": "#6ffbbe",
+                      "secondary-fixed-dim": "#4edea3",
+                      "on-error": "#ffffff",
+                      "secondary-container": "#6cf8bb",
+                      "on-background": "#121c2a",
+                      "on-secondary": "#ffffff",
+                      "inverse-on-surface": "#eaf1ff",
+                      "error": "#ba1a1a",
+                      "surface-variant": "#d9e3f6",
+                      "primary-fixed-dim": "#bac3ff",
+                      "tertiary-fixed": "#ffddb8",
+                      "primary-fixed": "#dee0ff",
+                      "tertiary-fixed-dim": "#ffb95f",
+                      "primary-container": "#3f51b5",
+                      "error-container": "#ffdad6",
+                      "surface-container": "#e6eeff",
+                      "on-tertiary-container": "#ffc988",
+                      "on-secondary-fixed-variant": "#005236",
+                      "on-primary-fixed": "#00105c",
+                      "outline-variant": "#c5c5d4"
+              },
+              "borderRadius": {
+                      "DEFAULT": "0.25rem",
+                      "lg": "0.5rem",
+                      "xl": "0.75rem",
+                      "full": "9999px"
+              },
+              "spacing": {
+                      "safe-area-bottom": "34px",
+                      "gutter": "16px",
+                      "container-margin": "24px",
+                      "stack-md": "16px",
+                      "stack-lg": "32px",
+                      "stack-sm": "8px"
+              },
+              "fontFamily": {
+                      "body-md": ["Inter"],
+                      "body-lg": ["Inter"],
+                      "headline-lg": ["Inter"],
+                      "label-sm": ["Inter"],
+                      "headline-lg-mobile": ["Inter"],
+                      "label-md": ["Inter"],
+                      "headline-md": ["Inter"]
+              },
+              "fontSize": {
+                      "body-md": ["16px", {"lineHeight": "24px", "fontWeight": "400"}],
+                      "body-lg": ["18px", {"lineHeight": "28px", "fontWeight": "400"}],
+                      "headline-lg": ["32px", {"lineHeight": "40px", "letterSpacing": "-0.02em", "fontWeight": "700"}],
+                      "label-sm": ["12px", {"lineHeight": "16px", "fontWeight": "600"}],
+                      "headline-lg-mobile": ["28px", {"lineHeight": "34px", "letterSpacing": "-0.02em", "fontWeight": "700"}],
+                      "label-md": ["14px", {"lineHeight": "20px", "letterSpacing": "0.01em", "fontWeight": "500"}],
+                      "headline-md": ["24px", {"lineHeight": "32px", "letterSpacing": "-0.01em", "fontWeight": "600"}]
+              }
+            },
+          },
+        }
+    </script>
+</head>
+<body class="bg-surface text-on-surface font-body-md overflow-x-hidden">
+<!-- Subtle Background Shader Effect -->
+<div class="fixed inset-0 -z-10 pointer-events-none opacity-40">
+
+</div>
+<!-- Top Navigation Anchor (Manual Implementation of TopAppBar JSON) -->
+<header class="fixed top-0 left-0 w-full z-50 bg-surface/70 backdrop-blur-xl border-b border-outline-variant/30 flex justify-between items-center px-container-margin py-stack-sm md:py-4">
+<div class="flex items-center gap-3">
+<div class="w-8 h-8 rounded-full bg-primary-container flex items-center justify-center overflow-hidden border border-primary/20">
+<img class="w-full h-full object-cover" data-alt="A professional studio portrait of a modern tech executive with a friendly expression, captured with high-end photography equipment. The lighting is soft and directional, typical of a corporate headshot, with a clean off-white background that matches a premium light-mode UI design. The subject wears a minimalist navy blazer, reflecting a sense of security and reliability." src="https://lh3.googleusercontent.com/aida-public/AB6AXuAPY24SnwQgWVRNB-6eSnUHw7Qbfb9rA93b43svLk92IozAMCV1ex2DY0VjrdpviKViroW6NS0T6A5yFYNxJGgx28xbIQHkNc6HnQRqKE-6zi0R9HAOtr6lLlL9PXIc5f69J3IVxDWQWZIbq_ZH35nQTrsdeJtQMcmyDQsfL08FKHf8f8Hg3AALy86RkWPe-CdDvzE7O-lxbOjA9WQWtF7fXlCf_6mPWY4geHnLSsicEK7uruNkPq6J"/>
+</div>
+<h1 class="font-headline-md text-headline-md-mobile font-bold text-primary">SafeVault AI</h1>
+</div>
+<div class="flex items-center gap-4">
+<button class="material-symbols-outlined text-primary hover:opacity-80 transition-opacity">notifications</button>
+</div>
+</header>
+<main class="mt-20 px-container-margin pb-32">
+<!-- Search Active State Container -->
+<section class="max-w-4xl mx-auto space-y-8">
+<!-- Search Bar Cluster -->
+<div class="relative group">
+<div class="absolute inset-y-0 left-4 flex items-center pointer-events-none">
+<span class="material-symbols-outlined text-primary/60">search</span>
+</div>
+<input class="w-full pl-12 pr-12 py-4 bg-white/80 border border-outline-variant rounded-2xl font-body-md text-on-surface focus:outline-none focus:ring-2 focus:ring-primary/20 focus:border-primary transition-all shadow-sm search-pulse" placeholder="Search inside documents..." type="text" value="Tax returns 2023"/>
+<div class="absolute inset-y-0 right-4 flex items-center">
+<button class="material-symbols-outlined text-outline hover:text-on-surface transition-colors">close</button>
+</div>
+</div>
+<!-- Filter Chips -->
+<div class="flex gap-2 overflow-x-auto pb-2 scrollbar-hide no-scrollbar">
+<button class="px-5 py-2 rounded-full bg-primary text-on-primary font-label-md transition-all scale-[0.98]">All</button>
+<button class="px-5 py-2 rounded-full bg-white border border-outline-variant text-on-surface-variant font-label-md hover:bg-surface-container-low transition-all">PDFs</button>
+<button class="px-5 py-2 rounded-full bg-white border border-outline-variant text-on-surface-variant font-label-md hover:bg-surface-container-low transition-all">Images</button>
+<button class="px-5 py-2 rounded-full bg-white border border-outline-variant text-on-surface-variant font-label-md hover:bg-surface-container-low transition-all">Text</button>
+</div>
+<!-- Results Section Header -->
+<div class="flex items-center justify-between">
+<h2 class="font-headline-md text-on-surface flex items-center gap-2">
+                    Deep Search Results
+                    <span class="text-label-sm px-2 py-0.5 rounded-full bg-secondary-container text-on-secondary-container">AI-Powered</span>
+</h2>
+<span class="text-label-md text-outline">3 results found</span>
+</div>
+<!-- Results Feed -->
+<div class="space-y-4">
+<!-- Result Card 1 -->
+<div class="glass-card p-4 rounded-3xl flex flex-col md:flex-row gap-4 hover:shadow-md transition-all cursor-pointer group active:scale-[0.98]">
+<div class="w-full md:w-24 h-24 rounded-2xl bg-surface-container-highest flex-shrink-0 overflow-hidden relative border border-outline-variant/30">
+<img class="w-full h-full object-cover" data-alt="A macro shot of a sophisticated legal document with a signature line and official stamp. The lighting is crisp and detailed, showing the fine texture of the premium bond paper. The color palette is dominated by muted grays and deep blues, fitting a professional financial software interface. Subtle bokeh in the background emphasizes the clarity of the document's text." src="https://lh3.googleusercontent.com/aida-public/AB6AXuDDi0OIO66zEoWhtLgh9inor8yPOM2kkIU5B73EGR-OXtXviwLJPKvazlQlXFzu2TBxi4IKm6U72iVXxrAPmuEtuQVgEnL_kh1j3rmVNAwKeIBXOTVD6HLdlsOdCxbBoXOVO6HNKdVY6CH1w8uMoaVhreexTtS24QkscN3rRw5gB3qUInb6XkH9DzJW8EeAH3orw2c0m9zqoaNKM4k-5oK2sHhZ77CVl2o3MtZGnxi_c8pqht6JuwA9"/>
+<div class="absolute top-1 right-1">
+<span class="material-symbols-outlined text-secondary text-[18px] bg-white rounded-full">check_circle</span>
+</div>
+</div>
+<div class="flex-grow space-y-2">
+<div class="flex justify-between items-start">
+<div>
+<h3 class="font-body-lg font-semibold text-primary group-hover:underline">Q4_Federal_Tax_Return.pdf</h3>
+<p class="text-label-sm text-outline">Modified Oct 12, 2023 • 2.4 MB</p>
+</div>
+<span class="material-symbols-outlined text-outline group-hover:text-primary transition-colors">more_vert</span>
+</div>
+<div class="p-3 rounded-xl bg-surface-container-low border border-outline-variant/20">
+<p class="text-body-md text-on-surface-variant">
+                                ...deductions related to the <span class="highlight">Tax returns 2023</span> filing schedule. Total adjusted gross income recorded as $84,200.00 in Section 4B...
+                            </p>
+</div>
+</div>
+</div>
+<!-- Result Card 2 -->
+<div class="glass-card p-4 rounded-3xl flex flex-col md:flex-row gap-4 hover:shadow-md transition-all cursor-pointer group active:scale-[0.98]">
+<div class="w-full md:w-24 h-24 rounded-2xl bg-surface-container-highest flex-shrink-0 overflow-hidden relative border border-outline-variant/30">
+<img class="w-full h-full object-cover" data-alt="A clean, flat-lay photograph of a neatly folded medical bill and insurance statement on a minimalist light gray desk. The document features clear typography and blue accent branding. Soft, natural daylight from a nearby window creates gentle shadows, contributing to a high-fidelity, professional aesthetic suitable for a secure vault application." src="https://lh3.googleusercontent.com/aida-public/AB6AXuBs0QEN9rfR7bw_34GgL1NM8qlOrEg2Ce6pFB4VKHDiK0XYRuvxMwcVTg_s5d8uzLAOIAtDGrR118Gl3SCaNAB0yqlNMj6CKwso-YB8RM-XLz50RnHSn4VZHiCE25ypWUIZSg8vEKmijIqkEHXd6LCH7MNaivc8VDUdIyuprL0UHEXZsuq3EE-JfSoRUHTZOX8QHiVnBpwZMH2tniOmh79uHCdiE14NoWKqFIC2sWquNoYJCZMDY05u"/>
+</div>
+<div class="flex-grow space-y-2">
+<div class="flex justify-between items-start">
+<div>
+<h3 class="font-body-lg font-semibold text-primary group-hover:underline">Income_Verification_Stmt.jpg</h3>
+<p class="text-label-sm text-outline">Modified Sep 28, 2023 • 4.1 MB</p>
+</div>
+<span class="material-symbols-outlined text-outline group-hover:text-primary transition-colors">more_vert</span>
+</div>
+<div class="p-3 rounded-xl bg-surface-container-low border border-outline-variant/20">
+<p class="text-body-md text-on-surface-variant">
+                                ...calculated against the estimated <span class="highlight">Tax returns</span> for the fiscal year <span class="highlight">2023</span>. This document serves as primary proof...
+                            </p>
+</div>
+</div>
+</div>
+<!-- Result Card 3 -->
+<div class="glass-card p-4 rounded-3xl flex flex-col md:flex-row gap-4 hover:shadow-md transition-all cursor-pointer group active:scale-[0.98]">
+<div class="w-full md:w-24 h-24 rounded-2xl bg-surface-container-highest flex-shrink-0 overflow-hidden relative border border-outline-variant/30">
+<img class="w-full h-full object-cover" data-alt="A close-up view of a high-tech digital receipt displayed on a tablet screen, showing line items for professional software subscriptions. The screen has a slight glare reflecting architectural office lighting. The UI in the photo is modern and minimalist, featuring emerald green success badges and crisp indigo headings, mirroring the parent application's design language." src="https://lh3.googleusercontent.com/aida-public/AB6AXuDVgBQTtk79d94_WxUeMXCTR_w4X_kqpqnw6aKmnpWC-1DaOKFxDydLCKtMNiKeOb6KZ2NEGApHxcttQ9_uSR4TFN4RYHGv9ipQDAKaPDnC7A7H5G4pRRGqkLqrTWE8Aiz0AVr1A1EZa12m9Jvv1hfQAqJUqedAOzZtiDpRoa-h9Qb2fNup4amjOKrVlZswKNiyKFbkiw-EzzRdxjM5mta6cFXbx8KxO5sk3dHbF2T9tDGnhxjFN8Wu"/>
+<div class="absolute top-1 right-1">
+<span class="material-symbols-outlined text-secondary text-[18px] bg-white rounded-full">check_circle</span>
+</div>
+</div>
+<div class="flex-grow space-y-2">
+<div class="flex justify-between items-start">
+<div>
+<h3 class="font-body-lg font-semibold text-primary group-hover:underline">Accounting_Notes_Draft.txt</h3>
+<p class="text-label-sm text-outline">Modified Yesterday • 12 KB</p>
+</div>
+<span class="material-symbols-outlined text-outline group-hover:text-primary transition-colors">more_vert</span>
+</div>
+<div class="p-3 rounded-xl bg-surface-container-low border border-outline-variant/20">
+<p class="text-body-md text-on-surface-variant">
+                                Reminder: Check with Sarah about the missing <span class="highlight">2023</span> W-2 forms for the final <span class="highlight">tax return</span> submission.
+                            </p>
+</div>
+</div>
+</div>
+</div>
+<!-- "See more" or AI Suggestion -->
+<div class="p-6 rounded-3xl border-2 border-dashed border-primary/20 bg-primary/5 flex items-center gap-4">
+<div class="w-12 h-12 rounded-full bg-primary flex items-center justify-center flex-shrink-0">
+<span class="material-symbols-outlined text-white" style="font-variation-settings: 'FILL' 1;">smart_toy</span>
+</div>
+<div>
+<h4 class="font-label-md text-primary font-bold">SafeVault AI Suggestion</h4>
+<p class="text-body-md text-on-surface-variant">Would you like me to compile these results into a 2023 Summary Folder?</p>
+<div class="mt-3 flex gap-3">
+<button class="px-4 py-1.5 rounded-lg bg-primary text-on-primary font-label-md hover:opacity-90 transition-opacity">Yes, create folder</button>
+<button class="px-4 py-1.5 rounded-lg border border-primary/20 text-primary font-label-md hover:bg-primary/5 transition-colors">No thanks</button>
+</div>
+</div>
+</div>
+</section>
+</main>
+<!-- Bottom Navigation Shell (Manual Implementation of BottomNavBar JSON) -->
+<nav class="fixed bottom-0 left-0 w-full z-50 bg-surface/80 backdrop-blur-xl border-t border-outline-variant/20 flex justify-around items-center px-4 pb-safe-area-bottom pt-stack-sm md:hidden">
+<div class="flex flex-col items-center justify-center text-on-surface-variant hover:bg-surface-container-low transition-all py-2 px-4 rounded-xl cursor-pointer">
+<span class="material-symbols-outlined">home</span>
+<span class="font-label-sm text-label-sm">Home</span>
+</div>
+<div class="flex flex-col items-center justify-center text-primary font-bold scale-[0.95] py-2 px-4 rounded-xl cursor-pointer">
+<span class="material-symbols-outlined" style="font-variation-settings: 'FILL' 1;">folder_open</span>
+<span class="font-label-sm text-label-sm">Vault</span>
+</div>
+<div class="flex flex-col items-center justify-center text-on-surface-variant hover:bg-surface-container-low transition-all py-2 px-4 rounded-xl cursor-pointer">
+<span class="material-symbols-outlined">smart_toy</span>
+<span class="font-label-sm text-label-sm">AI Scan</span>
+</div>
+<div class="flex flex-col items-center justify-center text-on-surface-variant hover:bg-surface-container-low transition-all py-2 px-4 rounded-xl cursor-pointer">
+<span class="material-symbols-outlined">person</span>
+<span class="font-label-sm text-label-sm">Profile</span>
+</div>
+</nav>
+<!-- Micro-interaction script for cards -->
+<script>
+        document.querySelectorAll('.glass-card').forEach(card => {
+            card.addEventListener('mousedown', () => {
+                card.style.transform = 'scale(0.98)';
+            });
+            card.addEventListener('mouseup', () => {
+                card.style.transform = 'scale(1)';
+            });
+            card.addEventListener('mouseleave', () => {
+                card.style.transform = 'scale(1)';
+            });
+        });
+    </script>
+</body></html>

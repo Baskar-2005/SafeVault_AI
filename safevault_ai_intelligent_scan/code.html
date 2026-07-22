@@ -1,0 +1,292 @@
+<!DOCTYPE html>
+
+<html class="light" lang="en"><head>
+<meta charset="utf-8"/>
+<meta content="width=device-width, initial-scale=1.0, maximum-scale=1.0, user-scalable=no" name="viewport"/>
+<title>SafeVault AI - Intelligent Scanner</title>
+<script src="https://cdn.tailwindcss.com?plugins=forms,container-queries"></script>
+<link href="https://fonts.googleapis.com/css2?family=Inter:wght@400;500;600;700&amp;display=swap" rel="stylesheet"/>
+<link href="https://fonts.googleapis.com/css2?family=Material+Symbols+Outlined:wght,FILL@100..700,0..1&amp;display=swap" rel="stylesheet"/>
+<link href="https://fonts.googleapis.com/css2?family=Material+Symbols+Outlined:wght,FILL@100..700,0..1&amp;display=swap" rel="stylesheet"/>
+<script id="tailwind-config">
+      tailwind.config = {
+        darkMode: "class",
+        theme: {
+          extend: {
+            "colors": {
+                    "surface-container-lowest": "#ffffff",
+                    "surface": "#f8f9ff",
+                    "on-tertiary-container": "#ffc988",
+                    "surface-container-high": "#dee9fc",
+                    "secondary": "#006c49",
+                    "secondary-container": "#6cf8bb",
+                    "outline-variant": "#c5c5d4",
+                    "outline": "#757684",
+                    "surface-container-highest": "#d9e3f6",
+                    "on-error-container": "#93000a",
+                    "surface-bright": "#f8f9ff",
+                    "tertiary-fixed": "#ffddb8",
+                    "surface-container": "#e6eeff",
+                    "on-secondary-fixed-variant": "#005236",
+                    "surface-tint": "#4355b9",
+                    "inverse-surface": "#27313f",
+                    "error-container": "#ffdad6",
+                    "on-secondary-fixed": "#002113",
+                    "on-secondary-container": "#00714d",
+                    "secondary-fixed": "#6ffbbe",
+                    "primary-fixed-dim": "#bac3ff",
+                    "on-surface-variant": "#454652",
+                    "primary-container": "#3f51b5",
+                    "on-primary-container": "#cacfff",
+                    "primary": "#24389c",
+                    "on-tertiary-fixed-variant": "#653e00",
+                    "on-tertiary-fixed": "#2a1700",
+                    "error": "#ba1a1a",
+                    "on-primary": "#ffffff",
+                    "on-primary-fixed-variant": "#293ca0",
+                    "tertiary-container": "#805000",
+                    "on-error": "#ffffff",
+                    "surface-variant": "#d9e3f6",
+                    "on-tertiary": "#ffffff",
+                    "on-surface": "#121c2a",
+                    "on-primary-fixed": "#00105c",
+                    "on-secondary": "#ffffff",
+                    "primary-fixed": "#dee0ff",
+                    "inverse-primary": "#bac3ff",
+                    "inverse-on-surface": "#eaf1ff",
+                    "background": "#f8f9ff",
+                    "tertiary-fixed-dim": "#ffb95f",
+                    "tertiary": "#603b00",
+                    "surface-dim": "#d0dbed",
+                    "on-background": "#121c2a",
+                    "surface-container-low": "#eff4ff",
+                    "secondary-fixed-dim": "#4edea3"
+            },
+            "borderRadius": {
+                    "DEFAULT": "0.25rem",
+                    "lg": "0.5rem",
+                    "xl": "0.75rem",
+                    "full": "9999px"
+            },
+            "spacing": {
+                    "safe-area-bottom": "34px",
+                    "stack-md": "16px",
+                    "stack-lg": "32px",
+                    "stack-sm": "8px",
+                    "gutter": "16px",
+                    "container-margin": "24px"
+            },
+            "fontFamily": {
+                    "headline-md": ["Inter"],
+                    "label-sm": ["Inter"],
+                    "label-md": ["Inter"],
+                    "headline-lg-mobile": ["Inter"],
+                    "headline-lg": ["Inter"],
+                    "body-md": ["Inter"],
+                    "body-lg": ["Inter"]
+            },
+            "fontSize": {
+                    "headline-md": ["24px", {"lineHeight": "32px", "letterSpacing": "-0.01em", "fontWeight": "600"}],
+                    "label-sm": ["12px", {"lineHeight": "16px", "fontWeight": "600"}],
+                    "label-md": ["14px", {"lineHeight": "20px", "letterSpacing": "0.01em", "fontWeight": "500"}],
+                    "headline-lg-mobile": ["28px", {"lineHeight": "34px", "letterSpacing": "-0.02em", "fontWeight": "700"}],
+                    "headline-lg": ["32px", {"lineHeight": "40px", "letterSpacing": "-0.02em", "fontWeight": "700"}],
+                    "body-md": ["16px", {"lineHeight": "24px", "fontWeight": "400"}],
+                    "body-lg": ["18px", {"lineHeight": "28px", "fontWeight": "400"}]
+            }
+          },
+        },
+      }
+    </script>
+<style>
+        .material-symbols-outlined {
+            font-variation-settings: 'FILL' 0, 'wght' 400, 'GRAD' 0, 'opsz' 24;
+        }
+        
+        .scanner-frame {
+            position: absolute;
+            top: 50%;
+            left: 50%;
+            transform: translate(-50%, -50%);
+            width: 85%;
+            aspect-ratio: 1.6 / 1;
+            border: 2px solid rgba(255, 255, 255, 0.3);
+            border-radius: 24px;
+            box-shadow: 0 0 0 9999px rgba(0, 0, 0, 0.5);
+            z-index: 10;
+        }
+
+        .scanner-corner {
+            position: absolute;
+            width: 40px;
+            height: 40px;
+            border: 4px solid #ffffff;
+            filter: drop-shadow(0 0 8px rgba(36, 56, 156, 0.5));
+        }
+
+        .corner-tl { top: -2px; left: -2px; border-right: 0; border-bottom: 0; border-top-left-radius: 24px; }
+        .corner-tr { top: -2px; right: -2px; border-left: 0; border-bottom: 0; border-top-right-radius: 24px; }
+        .corner-bl { bottom: -2px; left: -2px; border-right: 0; border-top: 0; border-bottom-left-radius: 24px; }
+        .corner-br { bottom: -2px; right: -2px; border-left: 0; border-top: 0; border-bottom-right-radius: 24px; }
+
+        .scan-line {
+            position: absolute;
+            width: 100%;
+            height: 2px;
+            background: linear-gradient(90deg, transparent, #bac3ff, transparent);
+            animation: scan 3s ease-in-out infinite;
+            z-index: 11;
+        }
+
+        @keyframes scan {
+            0% { top: 0%; opacity: 0; }
+            10% { opacity: 1; }
+            90% { opacity: 1; }
+            100% { top: 100%; opacity: 0; }
+        }
+
+        .ocr-shimmer {
+            background: rgba(186, 195, 255, 0.3);
+            border-radius: 4px;
+            position: absolute;
+            animation: pulse-shimmer 2s infinite alternate;
+        }
+
+        @keyframes pulse-shimmer {
+            0% { opacity: 0.3; background: rgba(186, 195, 255, 0.3); }
+            100% { opacity: 0.7; background: rgba(186, 195, 255, 0.5); }
+        }
+
+        .glass-panel {
+            background: rgba(255, 255, 255, 0.15);
+            backdrop-filter: blur(20px);
+            -webkit-backdrop-filter: blur(20px);
+            border: 1px solid rgba(255, 255, 255, 0.2);
+        }
+
+        .shutter-btn-outer {
+            width: 72px;
+            height: 72px;
+            border-radius: 50%;
+            border: 4px solid #ffffff;
+            padding: 4px;
+            transition: transform 0.2s;
+        }
+        .shutter-btn-inner {
+            width: 100%;
+            height: 100%;
+            border-radius: 50%;
+            background-color: #ffffff;
+            transition: transform 0.2s;
+        }
+        .shutter-btn-outer:active .shutter-btn-inner {
+            transform: scale(0.9);
+        }
+    </style>
+</head>
+<body class="bg-black overflow-hidden select-none font-body-md text-on-surface">
+<!-- Camera Viewport Layer -->
+<div class="fixed inset-0 z-0">
+<div class="w-full h-full bg-center bg-cover flex items-center justify-center" data-alt="A professional first-person perspective POV of a high-end smartphone camera interface scanning an Aadhaar card placed on a clean wooden table. The lighting is bright and natural, coming from a large window. The document is clearly in focus, while the background has a shallow depth of field. The aesthetic is premium and modern, emphasizing clarity and security for a vault application." style="background-image: url('https://lh3.googleusercontent.com/aida-public/AB6AXuD6mwilNqyr4X8TUVha1Z1uIvRfy1ft7pseuaIBHlztRrMayj0v3WtSDApQqvFQRirYfUmALdprV-l2LUd62TVbJ-Dphln7cpKVhSI2x_WFxRrnRud-xjPgnOIK100MG2Rh_YegjodoTCln_7uhiRRHVwyjqLbpwHfFQz-yXQOhO3fMkkmUhW_57pokEdhLYatbrikymkQrD-dKBvvNdPZFSJboS_gEQ7UU96RsvEBw3Mj8040Ffwn0')">
+</div>
+</div>
+<!-- UI Overlay Layer -->
+<div class="fixed inset-0 z-20 flex flex-col pointer-events-none">
+<!-- Top Controls (Mapped from Shared Component Style Logic) -->
+<header class="w-full px-container-margin py-stack-md flex justify-between items-center pointer-events-auto">
+<button class="w-10 h-10 flex items-center justify-center rounded-full glass-panel text-white active:scale-90 transition-transform">
+<span class="material-symbols-outlined">close</span>
+</button>
+<div class="flex gap-4">
+<button class="w-10 h-10 flex items-center justify-center rounded-full glass-panel text-white active:scale-90 transition-transform">
+<span class="material-symbols-outlined">flash_off</span>
+</button>
+<button class="px-4 h-10 flex items-center gap-2 rounded-full glass-panel text-white active:scale-90 transition-transform">
+<span class="material-symbols-outlined text-[20px]">auto_awesome</span>
+<span class="font-label-md text-label-md">Auto-capture</span>
+</button>
+</div>
+</header>
+<!-- Scanning Frame Content -->
+<div class="flex-grow relative overflow-hidden">
+<div class="scanner-frame">
+<div class="scanner-corner corner-tl"></div>
+<div class="scanner-corner corner-tr"></div>
+<div class="scanner-corner corner-bl"></div>
+<div class="scanner-corner corner-br"></div>
+<div class="scan-line"></div>
+<!-- Mock OCR Highlights -->
+<div class="ocr-shimmer w-[40%] h-4 top-[20%] left-[10%]"></div>
+<div class="ocr-shimmer w-[30%] h-4 top-[35%] left-[10%]"></div>
+<div class="ocr-shimmer w-[50%] h-4 top-[50%] left-[10%]"></div>
+<div class="ocr-shimmer w-[20%] h-4 top-[70%] left-[10%]"></div>
+</div>
+<!-- Floating Status Message -->
+<div class="absolute top-[20%] left-1/2 -translate-x-1/2 w-full flex justify-center px-container-margin transition-all duration-500 opacity-100">
+<div class="glass-panel py-2 px-4 rounded-full flex items-center gap-2 shadow-lg">
+<span class="material-symbols-outlined text-secondary-fixed-dim" style="font-variation-settings: 'FILL' 1;">check_circle</span>
+<span class="text-white font-label-md text-label-md">Document Detected: Aadhaar Card</span>
+</div>
+</div>
+</div>
+<!-- Bottom Controls -->
+<footer class="w-full pointer-events-auto px-container-margin pb-safe-area-bottom pt-stack-md flex flex-col items-center gap-6 mb-8">
+<p class="text-white/80 font-body-md text-body-md text-center">
+                Position your document within the frame
+            </p>
+<div class="w-full flex justify-between items-center px-4">
+<!-- Gallery Toggle -->
+<button class="flex flex-col items-center gap-1 text-white active:scale-90 transition-transform">
+<div class="w-12 h-12 rounded-xl glass-panel flex items-center justify-center overflow-hidden">
+<div class="w-8 h-8 rounded-sm bg-center bg-cover" data-alt="A macro close-up of a digital photo gallery icon showing colorful abstract blurred landscapes. The style is consistent with a modern smartphone UI, featuring soft edges and a premium aesthetic." style="background-image: url('https://lh3.googleusercontent.com/aida-public/AB6AXuC1pgTDuFOUonhG8ZIH00NTHHeTS7nAGnRYSJhuHF0UCU_N5-UlRMB97cdW88NxrEpfMBYJR-CuAGLmlDbKNLXb3UvWKhoqXlbSrfcFXoQsA1MSlTeu6Pbc4H1eaG7ny5K1g1_TyW77kv7B_WrJdQf4qdohbf7WCJtVVeVTTFXOBnRU9zHXr4w6fUmkyfrWOSCS9BxnvzWer8LtztJM7tKeSUi08SCt94AkfFBMCI63aurcBwDSH1Wk')">
+</div>
+</div>
+<span class="text-[10px] font-label-sm uppercase tracking-wider">Gallery</span>
+</button>
+<!-- Capture Button -->
+<button class="shutter-btn-outer active:scale-95">
+<div class="shutter-btn-inner shadow-xl"></div>
+</button>
+<!-- Settings/Filter Toggle -->
+<button class="flex flex-col items-center gap-1 text-white active:scale-90 transition-transform">
+<div class="w-12 h-12 rounded-xl glass-panel flex items-center justify-center">
+<span class="material-symbols-outlined">filter_list</span>
+</div>
+<span class="text-[10px] font-label-sm uppercase tracking-wider">Filters</span>
+</button>
+</div>
+</footer>
+</div>
+<!-- Background Atmospheric Effect -->
+<div class="fixed inset-0 pointer-events-none z-10">
+
+</div>
+<!-- Script for Micro-interactions -->
+<script>
+        // Simple script to mimic document recognition pulsing
+        const statusMsg = document.querySelector('.status-message');
+        const ocrHighlights = document.querySelectorAll('.ocr-shimmer');
+        
+        // Randomly reposition highlights to simulate live scanning
+        setInterval(() => {
+            ocrHighlights.forEach(highlight => {
+                if(Math.random() > 0.7) {
+                    highlight.style.opacity = Math.random();
+                }
+            });
+        }, 100);
+
+        // Capture button interaction
+        const captureBtn = document.querySelector('.shutter-btn-outer');
+        captureBtn.addEventListener('click', () => {
+            // Flash effect
+            const flash = document.createElement('div');
+            flash.className = 'fixed inset-0 bg-white z-[100] transition-opacity duration-300 pointer-events-none';
+            document.body.appendChild(flash);
+            setTimeout(() => { flash.style.opacity = '0'; }, 50);
+            setTimeout(() => { flash.remove(); }, 350);
+        });
+    </script>
+<!-- BottomNavBar (Hidden on Scan Focus but present as per logic) -->
+<!-- Applying "Shell Visibility & Relevance" rule: Suppressed because scanning is a "Task-Focused" activity -->
+</body></html>

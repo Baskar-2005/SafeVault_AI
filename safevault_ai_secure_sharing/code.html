@@ -1,0 +1,299 @@
+<!DOCTYPE html>
+
+<html class="light" lang="en"><head>
+<meta charset="utf-8"/>
+<meta content="width=device-width, initial-scale=1.0" name="viewport"/>
+<title>SafeVault AI - Secure Sharing</title>
+<script src="https://cdn.tailwindcss.com?plugins=forms,container-queries"></script>
+<link href="https://fonts.googleapis.com/css2?family=Inter:wght@400;500;600;700&amp;display=swap" rel="stylesheet"/>
+<link href="https://fonts.googleapis.com/css2?family=Material+Symbols+Outlined:wght,FILL@100..700,0..1&amp;display=swap" rel="stylesheet"/>
+<link href="https://fonts.googleapis.com/css2?family=Material+Symbols+Outlined:wght,FILL@100..700,0..1&amp;display=swap" rel="stylesheet"/>
+<style>
+        .glass-panel {
+            background: rgba(255, 255, 255, 0.7);
+            backdrop-filter: blur(20px);
+            -webkit-backdrop-filter: blur(20px);
+        }
+        .shimmer-bg {
+            background: linear-gradient(90deg, rgba(63, 81, 181, 0.05) 0%, rgba(63, 81, 181, 0.15) 50%, rgba(63, 81, 181, 0.05) 100%);
+            background-size: 200% 100%;
+            animation: shimmer 3s infinite linear;
+        }
+        @keyframes shimmer {
+            0% { background-position: -200% 0; }
+            100% { background-position: 200% 0; }
+        }
+        .active-press:active {
+            transform: scale(0.98);
+            transition: transform 0.1s ease;
+        }
+    </style>
+<script id="tailwind-config">
+        tailwind.config = {
+          darkMode: "class",
+          theme: {
+            extend: {
+              "colors": {
+                      "surface": "#f8f9ff",
+                      "on-error-container": "#93000a",
+                      "on-surface-variant": "#454652",
+                      "tertiary": "#603b00",
+                      "surface-container-highest": "#d9e3f6",
+                      "on-secondary-container": "#00714d",
+                      "tertiary-container": "#805000",
+                      "surface-bright": "#f8f9ff",
+                      "on-primary": "#ffffff",
+                      "on-secondary-fixed": "#002113",
+                      "inverse-primary": "#bac3ff",
+                      "on-primary-container": "#cacfff",
+                      "background": "#f8f9ff",
+                      "on-tertiary-fixed-variant": "#653e00",
+                      "on-tertiary": "#ffffff",
+                      "on-surface": "#121c2a",
+                      "surface-dim": "#d0dbed",
+                      "inverse-surface": "#27313f",
+                      "primary": "#24389c",
+                      "surface-container-lowest": "#ffffff",
+                      "surface-container-low": "#eff4ff",
+                      "surface-container-high": "#dee9fc",
+                      "surface-tint": "#4355b9",
+                      "on-tertiary-fixed": "#2a1700",
+                      "on-primary-fixed-variant": "#293ca0",
+                      "secondary": "#006c49",
+                      "outline": "#757684",
+                      "secondary-fixed": "#6ffbbe",
+                      "secondary-fixed-dim": "#4edea3",
+                      "on-error": "#ffffff",
+                      "secondary-container": "#6cf8bb",
+                      "on-background": "#121c2a",
+                      "on-secondary": "#ffffff",
+                      "inverse-on-surface": "#eaf1ff",
+                      "error": "#ba1a1a",
+                      "surface-variant": "#d9e3f6",
+                      "primary-fixed-dim": "#bac3ff",
+                      "tertiary-fixed": "#ffddb8",
+                      "primary-fixed": "#dee0ff",
+                      "tertiary-fixed-dim": "#ffb95f",
+                      "primary-container": "#3f51b5",
+                      "error-container": "#ffdad6",
+                      "surface-container": "#e6eeff",
+                      "on-tertiary-container": "#ffc988",
+                      "on-secondary-fixed-variant": "#005236",
+                      "on-primary-fixed": "#00105c",
+                      "outline-variant": "#c5c5d4"
+              },
+              "borderRadius": {
+                      "DEFAULT": "0.25rem",
+                      "lg": "0.5rem",
+                      "xl": "0.75rem",
+                      "full": "9999px"
+              },
+              "spacing": {
+                      "safe-area-bottom": "34px",
+                      "gutter": "16px",
+                      "container-margin": "24px",
+                      "stack-md": "16px",
+                      "stack-lg": "32px",
+                      "stack-sm": "8px"
+              },
+              "fontFamily": {
+                      "body-md": ["Inter"],
+                      "body-lg": ["Inter"],
+                      "headline-lg": ["Inter"],
+                      "label-sm": ["Inter"],
+                      "headline-lg-mobile": ["Inter"],
+                      "label-md": ["Inter"],
+                      "headline-md": ["Inter"]
+              },
+              "fontSize": {
+                      "body-md": ["16px", {"lineHeight": "24px", "fontWeight": "400"}],
+                      "body-lg": ["18px", {"lineHeight": "28px", "fontWeight": "400"}],
+                      "headline-lg": ["32px", {"lineHeight": "40px", "letterSpacing": "-0.02em", "fontWeight": "700"}],
+                      "label-sm": ["12px", {"lineHeight": "16px", "fontWeight": "600"}],
+                      "headline-lg-mobile": ["28px", {"lineHeight": "34px", "letterSpacing": "-0.02em", "fontWeight": "700"}],
+                      "label-md": ["14px", {"lineHeight": "20px", "letterSpacing": "0.01em", "fontWeight": "500"}],
+                      "headline-md": ["24px", {"lineHeight": "32px", "letterSpacing": "-0.01em", "fontWeight": "600"}]
+              }
+            },
+          },
+        }
+    </script>
+</head>
+<body class="bg-surface text-on-surface font-body-md min-h-screen pb-safe-area-bottom overflow-x-hidden">
+<!-- TopAppBar -->
+<header class="fixed top-0 left-0 w-full z-50 flex justify-between items-center px-container-margin py-stack-md glass-panel border-b border-outline-variant/30">
+<button class="flex items-center active-press text-primary">
+<span class="material-symbols-outlined" style="font-variation-settings: 'FILL' 0;">arrow_back</span>
+</button>
+<h1 class="font-headline-md text-headline-md-mobile font-bold text-primary tracking-tight">Share Securely</h1>
+<div class="w-10 h-10 rounded-full bg-surface-container flex items-center justify-center text-primary">
+<span class="material-symbols-outlined" style="font-variation-settings: 'FILL' 1;">more_vert</span>
+</div>
+</header>
+<main class="pt-24 px-container-margin pb-stack-lg max-w-2xl mx-auto space-y-8">
+<!-- Document Preview Card -->
+<section class="relative group">
+<div class="bg-surface-container-lowest rounded-[24px] overflow-hidden shadow-sm border border-outline-variant/50 transition-all duration-300 group-hover:shadow-md">
+<div class="h-48 relative overflow-hidden bg-surface-container">
+<div class="absolute inset-0 grayscale-[0.8] blur-[2px] opacity-40" data-alt="A professional passport document with gold-stamped emblems, lying on a clean white surface with soft studio lighting. The aesthetic is clean, institutional, and high-fidelity, featuring subtle indigo accents that match a premium security application's UI. The lighting is bright and airy, emphasizing a modern light-mode design with pristine white and soft gray tones." style="background-image: url('https://lh3.googleusercontent.com/aida-public/AB6AXuCbGePAu0j4TKQ2oqFkIcqM4u-q_Epn2lyazE64Pzfw25JM6UzHOBEZp_m43bdsD7SfOlGb-iMQvYMUcvNJT2_LFylhrhmDoudqw3QmKSRWPrgkttJ5acuS4NHRU39bBHE4waltHD3JuJZ4HC46XAJSMUQdwuOr65BpUUiKT2uOZDzoz0WlM-222yHBsK6IvLqXnXWmmHx2mXeHOVvS0gjPi6dCWorq-21btTQCWKwWJ3ONxZiP0RYd')">
+</div>
+<!-- Secure Overlay -->
+<div class="absolute inset-0 flex flex-col items-center justify-center bg-primary/10 backdrop-blur-sm">
+<div class="w-16 h-16 rounded-full bg-surface/90 flex items-center justify-center shadow-lg mb-3">
+<span class="material-symbols-outlined text-primary text-4xl" style="font-variation-settings: 'FILL' 1;">lock</span>
+</div>
+<span class="bg-secondary text-on-secondary px-3 py-1 rounded-full text-label-sm font-label-sm uppercase tracking-wider flex items-center gap-1">
+<span class="material-symbols-outlined text-[14px]">verified</span> Secure Vaulted
+                        </span>
+</div>
+</div>
+<div class="p-stack-md flex justify-between items-center">
+<div>
+<h3 class="font-headline-md text-body-lg font-bold text-on-surface">International Passport</h3>
+<p class="text-label-md font-label-md text-on-surface-variant">Last verified 2 hours ago</p>
+</div>
+<span class="text-primary font-bold text-label-md">PDF • 2.4 MB</span>
+</div>
+</div>
+</section>
+<!-- Sharing Options Section -->
+<section class="space-y-gutter">
+<h2 class="font-headline-md text-headline-md-mobile text-on-surface px-1">Sharing Controls</h2>
+<div class="space-y-4">
+<!-- Temporary Link Toggle -->
+<div class="glass-panel p-stack-md rounded-xl border border-outline-variant/30 flex items-center justify-between shadow-sm">
+<div class="flex items-center gap-4">
+<div class="w-10 h-10 rounded-lg bg-primary-container/20 flex items-center justify-center text-primary">
+<span class="material-symbols-outlined" style="font-variation-settings: 'FILL' 0;">link</span>
+</div>
+<div>
+<p class="font-label-md text-on-surface font-bold">Temporary Share Link</p>
+<p class="text-label-sm text-on-surface-variant">Link expires automatically</p>
+</div>
+</div>
+<label class="relative inline-flex items-center cursor-pointer">
+<input checked="" class="sr-only peer" type="checkbox"/>
+<div class="w-11 h-6 bg-outline-variant/50 rounded-full peer peer-checked:after:translate-x-full peer-checked:after:border-white after:content-[''] after:absolute after:top-[2px] after:left-[2px] after:bg-white after:border-gray-300 after:border after:rounded-full after:h-5 after:w-5 after:transition-all peer-checked:bg-primary"></div>
+</label>
+</div>
+<!-- Password Protection -->
+<div class="glass-panel p-stack-md rounded-xl border border-outline-variant/30 space-y-3 shadow-sm">
+<div class="flex items-center gap-4">
+<div class="w-10 h-10 rounded-lg bg-primary-container/20 flex items-center justify-center text-primary">
+<span class="material-symbols-outlined" style="font-variation-settings: 'FILL' 1;">vpn_key</span>
+</div>
+<p class="font-label-md text-on-surface font-bold">Password Protection</p>
+</div>
+<div class="relative">
+<input class="w-full bg-surface-container-low border border-outline-variant rounded-lg py-3 px-4 text-on-surface focus:ring-2 focus:ring-primary focus:border-transparent transition-all outline-none" placeholder="Enter secure password" type="password"/>
+<span class="material-symbols-outlined absolute right-3 top-3 text-on-surface-variant cursor-pointer">visibility</span>
+</div>
+</div>
+<!-- Expiry Timer -->
+<div class="glass-panel p-stack-md rounded-xl border border-outline-variant/30 flex items-center justify-between shadow-sm">
+<div class="flex items-center gap-4">
+<div class="w-10 h-10 rounded-lg bg-primary-container/20 flex items-center justify-center text-primary">
+<span class="material-symbols-outlined" style="font-variation-settings: 'FILL' 0;">schedule</span>
+</div>
+<div>
+<p class="font-label-md text-on-surface font-bold">Link Expiry</p>
+<p class="text-label-sm text-on-surface-variant">Access time limit</p>
+</div>
+</div>
+<select class="bg-surface-container-low border-none rounded-lg px-4 py-2 text-label-md font-label-md text-primary focus:ring-0 cursor-pointer">
+<option>1 hour</option>
+<option selected="">1 day</option>
+<option>1 week</option>
+<option>One-time view</option>
+</select>
+</div>
+</div>
+</section>
+<!-- Generate Button -->
+<button class="w-full bg-primary text-on-primary font-bold py-4 rounded-xl shadow-lg active-press flex items-center justify-center gap-2 transition-transform">
+<span class="material-symbols-outlined">shutter_speed</span>
+            Generate Secure Link
+        </button>
+<!-- Recent Contacts -->
+<section class="space-y-4">
+<div class="flex justify-between items-center px-1">
+<h3 class="font-label-md text-on-surface-variant font-bold uppercase tracking-wider">Quick Share</h3>
+<button class="text-primary font-label-md">View All</button>
+</div>
+<div class="flex gap-4 overflow-x-auto pb-4 scrollbar-hide">
+<!-- Add New -->
+<div class="flex flex-col items-center gap-2 shrink-0">
+<button class="w-14 h-14 rounded-full border-2 border-dashed border-primary/40 flex items-center justify-center text-primary active-press">
+<span class="material-symbols-outlined">add</span>
+</button>
+<span class="text-label-sm font-label-sm">New</span>
+</div>
+<!-- Contacts -->
+<div class="flex flex-col items-center gap-2 shrink-0">
+<div class="w-14 h-14 rounded-full overflow-hidden border-2 border-surface active-press shadow-md" data-alt="Close-up portrait of a professional woman with a warm, trustworthy expression. She has short brown hair and is wearing a sleek navy blazer. The background is a soft-focus modern office with natural light coming through large windows, maintaining the high-trust, premium aesthetic of a security application." style="background-image: url('https://lh3.googleusercontent.com/aida-public/AB6AXuBfqdX-BmN0ftvwLOrS_P3Aj3ttskiVvPR0M_NR3WzFYyW7Zabg6Y1aTXFuo150FWKmJrmd1U99Ald7EXKr_JrPLKOoIL9REOuZMTEIM6kYZzhgiuSJY8mEt_UaKkP7lldoUN1WyfJ0VsfibGEfrzAyPheyrP2poxZD6vBrYetXeYbnaV--0jyjxGDtTgjbPqUzYzrzkWEgXuLAppA-_Jo64Qc1Qcmc5G5ThnNdEUNrZXkQFwOn3tCk')"></div>
+<span class="text-label-sm font-label-sm">Sarah J.</span>
+</div>
+<div class="flex flex-col items-center gap-2 shrink-0">
+<div class="w-14 h-14 rounded-full overflow-hidden border-2 border-surface active-press shadow-md" data-alt="Portrait of a young professional man in a minimalist workspace. He is wearing a crisp white shirt and has a focused, professional demeanor. The environment is clean and bright, lit with cool daylight, embodying the institutional-grade reliability of the SafeVault platform." style="background-image: url('https://lh3.googleusercontent.com/aida-public/AB6AXuCALwn-DPq1tgAUeM4CRmb-AlVWMeAXht49IsG-yyPpAjhFDHWMN96_tjn2o_JdRIDeBLhffQ_yHTFCp16zY0TPgkvtX8AppX_lAxTrin-_G_ZoXVDc6_LcS-WNJh9GIRgJNcEbk8gX4PskQEijPA-Fno4KkMMZbtHYGMwkYWuu1LsPPzZ8gWNL57OY7zw-6Nk31NGZrthOJ9lgiWXueN8MX0WsY8GltcC27k-YpDzRmlU2mN4EO4ze')"></div>
+<span class="text-label-sm font-label-sm">Michael R.</span>
+</div>
+<div class="flex flex-col items-center gap-2 shrink-0">
+<div class="w-14 h-14 rounded-full overflow-hidden border-2 border-surface active-press shadow-md" data-alt="Candid headshot of an executive woman in her 40s, with a friendly yet authoritative look. Soft ambient lighting illuminates her face against a minimalist gray architectural background. The overall tone is sophisticated and secure, using the app's light-mode palette." style="background-image: url('https://lh3.googleusercontent.com/aida-public/AB6AXuAXm9fdWvY8IMjQD3gk2dA9L9nMDD0qeRQBynKs9Vh5gfFYg1wLRy_jxJ5MTOwT7y_Mcy3Lz6EY1XgcmSxRtK_rcnZDR9eiXabhvO_zYc3YMMivyI-APv8cAEG7PYLzfT8pBizUnYSROB0GDjSHSzisJ2QxR5IgXaI0aks64tof20F5t4eCa4_U_bg2mqZovtiKDFnHDLsxwpjnoAawqWYSFA3l2FjpSx4oW_QQh9s4PbjDYP2yCZdc')"></div>
+<span class="text-label-sm font-label-sm">Elena W.</span>
+</div>
+<div class="flex flex-col items-center gap-2 shrink-0">
+<div class="w-14 h-14 rounded-full overflow-hidden border-2 border-surface active-press shadow-md" data-alt="High-quality profile photo of a modern creative professional with glasses. Warm sunlight filters through from one side, creating a high-contrast but soft image. The style is consistent with a premium digital sanctuary app, focused on high-fidelity user experiences." style="background-image: url('https://lh3.googleusercontent.com/aida-public/AB6AXuDPwzmt6w2qMzZs-VTRhP8ekkn5_XI0V2Hcd6RNxGquh8cGFxJ8TkisVIiVaU9l7-PcxYah83hCHUY8CvWcVN7omuQtigwkb_nJQsrpouyX-raael7TcEBzstoaZJAglLN1Ak9G3oWPgJc8gn-1XpDLSYHrT6v9OIcWI0T2G9c-1xuebA27LbQ0OTKH4h6S-KF_UC-5-7fRswSDbpde2WIXYdUI-fx3mDzx66T4r9CzC8-nd4P6ifI0')"></div>
+<span class="text-label-sm font-label-sm">David K.</span>
+</div>
+</div>
+</section>
+</main>
+<!-- Bottom Navigation from JSON -->
+<nav class="fixed bottom-0 left-0 w-full z-50 flex justify-around items-center px-4 pb-safe-area-bottom pt-stack-sm bg-surface/80 dark:bg-inverse-surface/80 backdrop-blur-xl border-t border-outline-variant/20 shadow-lg">
+<button class="flex flex-col items-center justify-center text-on-surface-variant dark:text-outline-variant hover:bg-surface-container-low transition-all">
+<span class="material-symbols-outlined" data-icon="home">home</span>
+<span class="font-label-sm text-label-sm">Home</span>
+</button>
+<button class="flex flex-col items-center justify-center text-primary dark:text-secondary-fixed-dim font-bold active:scale-[0.95] transition-all duration-200">
+<span class="material-symbols-outlined" data-icon="folder_open" style="font-variation-settings: 'FILL' 1;">folder_open</span>
+<span class="font-label-sm text-label-sm">Vault</span>
+</button>
+<button class="flex flex-col items-center justify-center text-on-surface-variant dark:text-outline-variant hover:bg-surface-container-low transition-all">
+<span class="material-symbols-outlined" data-icon="smart_toy">smart_toy</span>
+<span class="font-label-sm text-label-sm">AI Scan</span>
+</button>
+<button class="flex flex-col items-center justify-center text-on-surface-variant dark:text-outline-variant hover:bg-surface-container-low transition-all">
+<span class="material-symbols-outlined" data-icon="person">person</span>
+<span class="font-label-sm text-label-sm">Profile</span>
+</button>
+</nav>
+<!-- Visual Polish: Decorative Shimmer Overlay -->
+<div class="fixed top-0 left-0 w-full h-full pointer-events-none opacity-[0.03] z-[100]">
+<div class="w-full h-full shimmer-bg"></div>
+</div>
+<script>
+        // Micro-interactions for buttons
+        document.querySelectorAll('.active-press').forEach(button => {
+            button.addEventListener('mousedown', () => {
+                button.style.transform = 'scale(0.96)';
+            });
+            button.addEventListener('mouseup', () => {
+                button.style.transform = 'scale(1)';
+            });
+            button.addEventListener('mouseleave', () => {
+                button.style.transform = 'scale(1)';
+            });
+        });
+
+        // Simple toggle for the password visibility
+        const visibilityBtn = document.querySelector('.material-symbols-outlined.cursor-pointer');
+        const passwordInput = document.querySelector('input[type="password"]');
+        if (visibilityBtn && passwordInput) {
+            visibilityBtn.addEventListener('click', () => {
+                const type = passwordInput.getAttribute('type') === 'password' ? 'text' : 'password';
+                passwordInput.setAttribute('type', type);
+                visibilityBtn.textContent = type === 'password' ? 'visibility' : 'visibility_off';
+            });
+        }
+    </script>
+</body></html>
