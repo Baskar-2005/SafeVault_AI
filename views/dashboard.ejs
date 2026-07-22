@@ -1,0 +1,156 @@
+<%- include('partials/head', { pageTitle: 'Dashboard' }) %>
+<body class="bg-background text-on-surface min-h-screen pb-32">
+
+<%- include('partials/header') %>
+
+<main class="pt-24 px-container-margin space-y-stack-lg max-w-4xl mx-auto">
+  <!-- Welcome & Security Status -->
+  <section class="space-y-stack-md">
+    <div>
+      <h1 class="font-headline-lg-mobile text-headline-lg-mobile text-on-surface">Good day, <%= user.full_name.split(' ')[0] %></h1>
+      <p class="font-body-md text-body-md text-on-surface-variant">Your digital sanctuary is secure.</p>
+    </div>
+    <!-- Security Badge -->
+    <div class="relative overflow-hidden bg-primary px-6 py-5 rounded-[24px] shadow-lg flex items-center justify-between">
+      <div class="relative z-10 flex items-center gap-4">
+        <div class="relative">
+          <div class="absolute inset-0 bg-secondary-container/30 rounded-full secure-pulse"></div>
+          <div class="relative w-12 h-12 bg-secondary-container rounded-full flex items-center justify-center">
+            <span class="material-symbols-outlined text-secondary text-[28px]" style="font-variation-settings: 'FILL' 1;">verified_user</span>
+          </div>
+        </div>
+        <div>
+          <p class="font-label-sm text-label-sm text-secondary-container uppercase tracking-wider">Security Status</p>
+          <h2 class="font-headline-md text-headline-md-mobile text-white leading-tight">Vault is Locked &amp; Encrypted</h2>
+        </div>
+      </div>
+      <div class="opacity-20 absolute -right-4 -bottom-4 pointer-events-none hidden md:block">
+        <span class="material-symbols-outlined text-[120px] text-white">shield</span>
+      </div>
+    </div>
+  </section>
+
+  <!-- Stats Overview -->
+  <section class="grid grid-cols-2 md:grid-cols-3 gap-gutter">
+    <div class="bg-surface-container-lowest p-stack-md rounded-[24px] border border-outline-variant/30 shadow-sm flex items-center gap-4">
+      <div class="w-12 h-12 bg-surface-container-high rounded-2xl flex items-center justify-center">
+        <span class="material-symbols-outlined text-primary">description</span>
+      </div>
+      <div>
+        <p class="font-label-md text-label-md text-on-surface-variant">Documents</p>
+        <p class="font-headline-md text-headline-md text-on-surface"><%= String(docCount).padStart(2, '0') %></p>
+      </div>
+    </div>
+    <div class="bg-surface-container-lowest p-stack-md rounded-[24px] border border-outline-variant/30 shadow-sm flex items-center gap-4">
+      <div class="w-12 h-12 bg-surface-container-low rounded-2xl flex items-center justify-center">
+        <span class="material-symbols-outlined text-secondary" style="font-variation-settings: 'FILL' 1;">bolt</span>
+      </div>
+      <div>
+        <p class="font-label-md text-label-md text-on-surface-variant">Expiring Soon</p>
+        <p class="font-headline-md text-headline-md text-on-surface"><%= String(expiringDocs.length).padStart(2, '0') %></p>
+      </div>
+    </div>
+    <div class="bg-surface-container-lowest p-stack-md rounded-[24px] border border-outline-variant/30 shadow-sm flex items-center gap-4 col-span-2 md:col-span-1">
+      <div class="w-12 h-12 bg-surface-container rounded-2xl flex items-center justify-center">
+        <span class="material-symbols-outlined text-primary">share</span>
+      </div>
+      <div>
+        <p class="font-label-md text-label-md text-on-surface-variant">Plan</p>
+        <p class="font-headline-md text-headline-md text-on-surface capitalize"><%= user.plan %></p>
+      </div>
+    </div>
+  </section>
+
+  <% if (expiringDocs.length > 0) { %>
+  <!-- Expiring Soon Alert -->
+  <section class="space-y-stack-md">
+    <h3 class="font-headline-md text-headline-md-mobile text-on-surface">⚠️ Expiring Soon</h3>
+    <div class="space-y-2">
+      <% expiringDocs.forEach(doc => { %>
+      <a href="/documents/<%= doc.id %>" class="flex items-center gap-4 p-stack-md bg-error-container/20 border border-error/20 rounded-[16px] hover:bg-error-container/30 transition-colors">
+        <span class="material-symbols-outlined text-error">warning</span>
+        <div class="flex-1 min-w-0">
+          <p class="font-body-md font-semibold text-on-surface truncate"><%= doc.title %></p>
+          <p class="font-label-sm text-error">
+            Expires <%= new Date(doc.expires_at).toLocaleDateString('en-US', { month: 'short', day: 'numeric', year: 'numeric' }) %>
+          </p>
+        </div>
+        <span class="material-symbols-outlined text-on-surface-variant">chevron_right</span>
+      </a>
+      <% }) %>
+    </div>
+  </section>
+  <% } %>
+
+  <!-- Recent Documents -->
+  <% if (recentDocs.length > 0) { %>
+  <section class="space-y-stack-md">
+    <div class="flex items-center justify-between">
+      <h3 class="font-headline-md text-headline-md-mobile text-on-surface">Recent Documents</h3>
+      <a href="/documents" class="font-label-md text-label-md text-primary">View All</a>
+    </div>
+    <div class="flex overflow-x-auto gap-gutter hide-scrollbar -mx-container-margin px-container-margin pb-4">
+      <% recentDocs.forEach(doc => { %>
+      <a href="/documents/<%= doc.id %>" class="min-w-[240px] bg-white p-5 rounded-[24px] border border-outline-variant/30 shadow-sm flex flex-col justify-between h-40 active:scale-[0.98] transition-transform">
+        <div class="flex justify-between items-start">
+          <div class="w-10 h-10 bg-surface-container-low rounded-xl flex items-center justify-center">
+            <span class="material-symbols-outlined text-primary">description</span>
+          </div>
+          <span class="bg-secondary-container/20 text-on-secondary-container px-2 py-0.5 rounded-full text-[10px] font-bold uppercase">
+            <%= doc.status === 'verified' ? 'Verified' : doc.category %>
+          </span>
+        </div>
+        <div>
+          <p class="font-label-md text-label-md text-on-surface-variant"><%= doc.category %></p>
+          <p class="font-body-md font-semibold text-on-surface truncate"><%= doc.title %></p>
+        </div>
+      </a>
+      <% }) %>
+    </div>
+  </section>
+  <% } %>
+
+  <!-- Recent Activity -->
+  <% if (recentActivity.length > 0) { %>
+  <section class="space-y-stack-md mb-stack-lg">
+    <div class="flex items-center justify-between">
+      <h3 class="font-headline-md text-headline-md-mobile text-on-surface">Recent Activity</h3>
+      <a href="/activity" class="font-label-md text-label-md text-primary">View All</a>
+    </div>
+    <div class="bg-surface-container-lowest rounded-[24px] border border-outline-variant/30 overflow-hidden shadow-sm">
+      <div class="divide-y divide-outline-variant/10">
+        <% recentActivity.forEach(item => { %>
+        <div class="p-stack-md flex items-center gap-4">
+          <div class="w-10 h-10 bg-surface-container rounded-2xl flex items-center justify-center text-primary flex-shrink-0">
+            <span class="material-symbols-outlined text-[20px]">
+              <%= item.action === 'upload' ? 'upload_file' : item.action === 'delete' ? 'delete' : item.action === 'share' ? 'share' : 'history' %>
+            </span>
+          </div>
+          <div class="flex-1 min-w-0">
+            <p class="font-body-md font-semibold text-on-surface truncate"><%= item.description %></p>
+            <p class="font-label-sm text-on-surface-variant"><%= new Date(item.created_at).toLocaleDateString('en-US', { month: 'short', day: 'numeric', hour: '2-digit', minute: '2-digit' }) %></p>
+          </div>
+        </div>
+        <% }) %>
+      </div>
+    </div>
+  </section>
+  <% } else { %>
+  <!-- Empty state -->
+  <section class="flex flex-col items-center justify-center py-16 gap-4">
+    <div class="w-20 h-20 bg-surface-container rounded-full flex items-center justify-center">
+      <span class="material-symbols-outlined text-primary text-[40px]">folder_open</span>
+    </div>
+    <h3 class="font-headline-md text-headline-md text-on-surface">Vault is empty</h3>
+    <p class="font-body-md text-on-surface-variant text-center max-w-xs">Upload your first document to get started with SafeVault AI.</p>
+    <a href="/documents/upload" class="bg-primary text-on-primary px-6 py-3 rounded-xl font-label-md hover:opacity-90 transition-opacity flex items-center gap-2 mt-2">
+      <span class="material-symbols-outlined text-[20px]">upload_file</span>
+      Upload Document
+    </a>
+  </section>
+  <% } %>
+</main>
+
+<%- include('partials/nav', { activePage: 'dashboard' }) %>
+</body>
+</html>

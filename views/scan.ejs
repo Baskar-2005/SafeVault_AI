@@ -1,0 +1,68 @@
+<%- include('partials/head', { pageTitle: 'Intelligent Scan' }) %>
+<body class="bg-background text-on-surface min-h-screen pb-32">
+
+<%- include('partials/header') %>
+
+<main class="pt-24 px-container-margin max-w-2xl mx-auto space-y-6">
+  <div class="flex items-center gap-4">
+    <a href="/dashboard" class="w-10 h-10 flex items-center justify-center rounded-full bg-surface-container hover:opacity-80 transition-opacity">
+      <span class="material-symbols-outlined text-primary">arrow_back</span>
+    </a>
+    <h2 class="font-headline-lg-mobile text-headline-lg-mobile text-on-surface">Intelligent Scan</h2>
+  </div>
+
+  <!-- Scan Animation Card -->
+  <div class="bg-gradient-to-br from-primary/10 to-surface-container rounded-[32px] p-10 flex flex-col items-center gap-6 text-center border border-outline-variant/30">
+    <div class="relative w-32 h-32 flex items-center justify-center">
+      <div class="absolute inset-0 bg-primary/10 rounded-full pulse-glow"></div>
+      <div class="absolute inset-4 border-2 border-primary/20 rounded-full"></div>
+      <div class="absolute inset-8 border border-primary/10 rounded-full"></div>
+      <div class="relative z-10 w-16 h-16 bg-white rounded-full flex items-center justify-center shadow-lg">
+        <span class="material-symbols-outlined text-primary text-[32px]" style="font-variation-settings: 'FILL' 1;">document_scanner</span>
+      </div>
+    </div>
+    <div>
+      <h3 class="font-headline-md text-headline-md text-on-surface">AI Document Scanner</h3>
+      <p class="font-body-md text-on-surface-variant mt-2">Upload a document and our AI will extract key information, verify authenticity, and generate a smart summary.</p>
+    </div>
+    <a href="/documents/upload"
+      class="bg-primary text-on-primary px-8 py-4 rounded-xl font-label-md hover:opacity-90 transition-opacity flex items-center gap-2 shadow-md shadow-primary/20">
+      <span class="material-symbols-outlined">upload_file</span>
+      Scan a Document
+    </a>
+  </div>
+
+  <!-- Feature List -->
+  <div class="space-y-3">
+    <h3 class="font-headline-md text-headline-md-mobile text-on-surface">What AI Scan Does</h3>
+    <% [
+      { icon: 'text_fields', title: 'Text Extraction', desc: 'Reads all text content from your document' },
+      { icon: 'auto_awesome', title: 'Smart Summary', desc: 'Generates a concise document summary' },
+      { icon: 'verified_user', title: 'Authenticity Check', desc: 'Flags suspicious or altered documents' },
+      { icon: 'schedule', title: 'Expiry Detection', desc: 'Automatically detects and sets expiry dates' }
+    ].forEach(f => { %>
+    <div class="bg-surface-container-lowest rounded-[20px] border border-outline-variant/30 p-stack-md flex items-center gap-4">
+      <div class="w-12 h-12 bg-primary/10 rounded-2xl flex items-center justify-center text-primary flex-shrink-0">
+        <span class="material-symbols-outlined text-[22px]"><%= f.icon %></span>
+      </div>
+      <div>
+        <p class="font-label-md font-semibold text-on-surface"><%= f.title %></p>
+        <p class="font-label-sm text-on-surface-variant"><%= f.desc %></p>
+      </div>
+    </div>
+    <% }) %>
+  </div>
+
+  <div class="bg-tertiary-container/20 border border-tertiary-container/50 rounded-[20px] p-stack-md flex items-center gap-3">
+    <span class="material-symbols-outlined text-tertiary" style="font-variation-settings: 'FILL' 1;">workspace_premium</span>
+    <div>
+      <p class="font-label-md font-semibold text-on-surface">Premium Feature</p>
+      <p class="font-label-sm text-on-surface-variant">AI scanning is available on the Premium plan.</p>
+    </div>
+    <a href="/upgrade" class="ml-auto flex-shrink-0 bg-primary text-on-primary px-4 py-2 rounded-lg font-label-sm hover:opacity-90 transition-opacity">Upgrade</a>
+  </div>
+</main>
+
+<%- include('partials/nav', { activePage: 'dashboard' }) %>
+</body>
+</html>

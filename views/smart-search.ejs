@@ -1,0 +1,66 @@
+<%- include('partials/head', { pageTitle: 'Smart Search' }) %>
+<body class="bg-background text-on-surface min-h-screen pb-32">
+
+<%- include('partials/header') %>
+
+<main class="pt-24 px-container-margin max-w-2xl mx-auto">
+  <h2 class="font-headline-lg-mobile text-headline-lg-mobile text-on-surface mb-stack-lg">Smart Search</h2>
+
+  <!-- Search Bar -->
+  <form action="/search" method="GET" class="relative mb-stack-lg">
+    <div class="absolute inset-y-0 left-4 flex items-center pointer-events-none">
+      <span class="material-symbols-outlined text-outline">search</span>
+    </div>
+    <input name="q" value="<%= query %>" autofocus
+      class="w-full pl-12 pr-14 py-4 bg-surface-container-low border-2 border-transparent rounded-2xl font-body-md focus:outline-none focus:border-primary transition-all placeholder:text-outline/60"
+      placeholder="Search by title, category, tag..."/>
+    <button type="submit" class="absolute inset-y-0 right-3 flex items-center">
+      <span class="material-symbols-outlined text-primary/40 hover:text-primary transition-colors">document_scanner</span>
+    </button>
+  </form>
+
+  <!-- Results or Suggestions -->
+  <% if (!query) { %>
+  <div class="flex flex-col items-center justify-center py-16 gap-4 text-center">
+    <div class="w-16 h-16 bg-surface-container rounded-full flex items-center justify-center">
+      <span class="material-symbols-outlined text-primary text-[32px]">manage_search</span>
+    </div>
+    <h3 class="font-headline-md text-headline-md text-on-surface">Search your vault</h3>
+    <p class="font-body-md text-on-surface-variant">Find documents by title, category, or tags.</p>
+  </div>
+  <% } else if (documents.length === 0) { %>
+  <div class="flex flex-col items-center justify-center py-16 gap-4 text-center">
+    <div class="w-16 h-16 bg-surface-container rounded-full flex items-center justify-center">
+      <span class="material-symbols-outlined text-on-surface-variant text-[32px]">search_off</span>
+    </div>
+    <h3 class="font-headline-md text-headline-md text-on-surface">No results for "<%= query %>"</h3>
+    <p class="font-body-md text-on-surface-variant">Try a different keyword or category.</p>
+  </div>
+  <% } else { %>
+  <div class="mb-4">
+    <p class="font-label-md text-on-surface-variant"><%= documents.length %> result<%= documents.length !== 1 ? 's' : '' %> for "<%= query %>"</p>
+  </div>
+  <div class="space-y-3">
+    <% documents.forEach(doc => { %>
+    <a href="/documents/<%= doc.id %>"
+      class="flex items-center gap-4 p-stack-md bg-surface-container-lowest rounded-[20px] border border-outline-variant/30 hover:border-primary/30 hover:shadow-sm transition-all">
+      <div class="w-12 h-12 rounded-xl bg-surface-container flex items-center justify-center text-primary flex-shrink-0">
+        <span class="material-symbols-outlined text-[24px]">description</span>
+      </div>
+      <div class="flex-1 min-w-0">
+        <h4 class="font-body-md font-semibold text-on-surface truncate"><%= doc.title %></h4>
+        <p class="font-label-sm text-on-surface-variant">
+          <%= doc.category %> · <%= doc.mime_label %> · <%= doc.file_size_label %>
+          <% if (doc.tags && doc.tags.length > 0) { %> · <%= doc.tags.join(', ') %><% } %>
+        </p>
+      </div>
+      <span class="material-symbols-outlined text-on-surface-variant flex-shrink-0">chevron_right</span>
+    </a>
+    <% }) %>
+  </div>
+  <% } %>
+</main>
+
+<%- include('partials/nav', { activePage: 'search' }) %>
+</body>
+</html>

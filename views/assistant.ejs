@@ -1,0 +1,60 @@
+<%- include('partials/head', { pageTitle: 'AI Assistant' }) %>
+<body class="bg-background text-on-surface min-h-screen pb-32">
+
+<%- include('partials/header') %>
+
+<main class="pt-24 px-container-margin max-w-2xl mx-auto flex flex-col" style="height: calc(100vh - 6rem);">
+  <div class="flex items-center gap-4 mb-stack-lg">
+    <a href="/dashboard" class="w-10 h-10 flex items-center justify-center rounded-full bg-surface-container hover:opacity-80 transition-opacity">
+      <span class="material-symbols-outlined text-primary">arrow_back</span>
+    </a>
+    <h2 class="font-headline-lg-mobile text-headline-lg-mobile text-on-surface">AI Assistant</h2>
+  </div>
+
+  <!-- Chat Area -->
+  <div class="flex-1 overflow-y-auto space-y-4 pb-4" id="chat-area">
+    <!-- Welcome Message -->
+    <div class="flex gap-3">
+      <div class="w-10 h-10 bg-primary rounded-full flex items-center justify-center flex-shrink-0">
+        <span class="material-symbols-outlined text-on-primary text-[20px]" style="font-variation-settings: 'FILL' 1;">smart_toy</span>
+      </div>
+      <div class="bg-surface-container-lowest rounded-[20px] rounded-tl-none p-4 max-w-[80%] border border-outline-variant/30">
+        <p class="font-body-md text-on-surface">Hi! I'm your SafeVault AI assistant. I can help you find documents, answer questions about your vault, and more.</p>
+        <p class="font-label-sm text-on-surface-variant mt-2">Note: AI chat integration coming soon. Upload documents to get started!</p>
+      </div>
+    </div>
+
+    <div class="flex gap-3 justify-end">
+      <div class="bg-primary rounded-[20px] rounded-tr-none p-4 max-w-[80%]">
+        <p class="font-body-md text-on-primary">How many documents do I have in my vault?</p>
+      </div>
+      <div class="w-10 h-10 bg-primary-container rounded-full flex items-center justify-center flex-shrink-0 font-bold text-on-primary-container">
+        <%= userName ? userName.charAt(0).toUpperCase() : 'U' %>
+      </div>
+    </div>
+
+    <div class="flex gap-3">
+      <div class="w-10 h-10 bg-primary rounded-full flex items-center justify-center flex-shrink-0">
+        <span class="material-symbols-outlined text-on-primary text-[20px]" style="font-variation-settings: 'FILL' 1;">smart_toy</span>
+      </div>
+      <div class="bg-surface-container-lowest rounded-[20px] rounded-tl-none p-4 max-w-[80%] border border-outline-variant/30">
+        <p class="font-body-md text-on-surface">Check your <a href="/documents" class="text-primary underline">All Documents</a> page to see your full vault. You can also use <a href="/search" class="text-primary underline">Smart Search</a> to find specific files instantly.</p>
+      </div>
+    </div>
+  </div>
+
+  <!-- Input Bar -->
+  <div class="flex gap-3 py-4 border-t border-outline-variant/20">
+    <input type="text" placeholder="Ask about your documents..."
+      class="flex-1 px-4 py-3 bg-surface-container-low border-none rounded-2xl font-body-md focus:outline-none focus:ring-2 focus:ring-primary transition-all"
+      disabled/>
+    <button class="w-12 h-12 bg-primary rounded-full flex items-center justify-center text-on-primary opacity-50 cursor-not-allowed" disabled>
+      <span class="material-symbols-outlined text-[20px]">send</span>
+    </button>
+  </div>
+  <p class="text-center font-label-sm text-on-surface-variant/60 pb-2">AI chat integration coming in a future update.</p>
+</main>
+
+<%- include('partials/nav', { activePage: 'dashboard' }) %>
+</body>
+</html>

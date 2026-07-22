@@ -1,0 +1,65 @@
+<%- include('partials/head', { pageTitle: 'Upgrade to Premium' }) %>
+<body class="bg-background text-on-surface min-h-screen pb-32">
+
+<%- include('partials/header') %>
+
+<main class="pt-24 px-container-margin max-w-2xl mx-auto space-y-6">
+  <div class="flex items-center gap-4 mb-4">
+    <a href="/profile" class="w-10 h-10 flex items-center justify-center rounded-full bg-surface-container hover:opacity-80 transition-opacity">
+      <span class="material-symbols-outlined text-primary">arrow_back</span>
+    </a>
+    <h2 class="font-headline-lg-mobile text-headline-lg-mobile text-on-surface">Upgrade to Premium</h2>
+  </div>
+
+  <!-- Hero Card -->
+  <div class="bg-gradient-to-br from-primary to-primary-container rounded-[32px] p-8 text-white text-center space-y-4">
+    <div class="w-20 h-20 bg-white/20 rounded-full flex items-center justify-center mx-auto">
+      <span class="material-symbols-outlined text-[40px]" style="font-variation-settings: 'FILL' 1;">workspace_premium</span>
+    </div>
+    <h3 class="font-headline-lg-mobile text-headline-lg-mobile">SafeVault Premium</h3>
+    <p class="font-body-md text-on-primary-container">Unlock the full power of your digital sanctuary</p>
+    <div class="flex items-end justify-center gap-1">
+      <span class="font-headline-lg text-headline-lg font-bold">$9.99</span>
+      <span class="font-body-md text-on-primary-container pb-1">/month</span>
+    </div>
+  </div>
+
+  <!-- Features -->
+  <div class="bg-surface-container-lowest rounded-[24px] border border-outline-variant/30 divide-y divide-outline-variant/10">
+    <% [
+      { icon: 'cloud_upload', title: 'Unlimited Storage', desc: 'Store as many documents as you need' },
+      { icon: 'smart_toy', title: 'AI Document Scanning', desc: 'Auto-extract and summarize document content' },
+      { icon: 'share', title: 'Advanced Sharing', desc: 'Expiry, password, one-time links' },
+      { icon: 'history', title: 'Full Activity History', desc: 'Complete audit log of all vault actions' },
+      { icon: 'notifications_active', title: 'Expiry Alerts', desc: 'Get notified before documents expire' },
+      { icon: 'support_agent', title: 'Priority Support', desc: '24/7 dedicated support team' }
+    ].forEach(f => { %>
+    <div class="p-stack-md flex items-center gap-4">
+      <div class="w-10 h-10 bg-primary/10 rounded-xl flex items-center justify-center text-primary flex-shrink-0">
+        <span class="material-symbols-outlined text-[20px]"><%= f.icon %></span>
+      </div>
+      <div>
+        <p class="font-label-md font-semibold text-on-surface"><%= f.title %></p>
+        <p class="font-label-sm text-on-surface-variant"><%= f.desc %></p>
+      </div>
+      <span class="ml-auto material-symbols-outlined text-secondary" style="font-variation-settings: 'FILL' 1;">check_circle</span>
+    </div>
+    <% }) %>
+  </div>
+
+  <!-- CTA -->
+  <div class="space-y-3">
+    <button class="w-full bg-primary text-on-primary py-4 rounded-xl font-label-md font-bold hover:opacity-90 transition-opacity flex items-center justify-center gap-2 shadow-md shadow-primary/20">
+      <span class="material-symbols-outlined">workspace_premium</span>
+      Get Premium — $9.99/mo
+    </button>
+    <a href="/profile" class="block text-center font-label-md text-on-surface-variant hover:text-on-surface transition-colors">
+      Maybe later
+    </a>
+  </div>
+  <p class="text-center font-label-sm text-on-surface-variant/60">Cancel anytime. No hidden fees.</p>
+</main>
+
+<%- include('partials/nav', { activePage: 'profile' }) %>
+</body>
+</html>

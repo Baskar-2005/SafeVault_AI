@@ -1,0 +1,100 @@
+<%- include('partials/head', { pageTitle: 'All Documents' }) %>
+<body class="bg-background text-on-surface min-h-screen pb-32">
+
+<%- include('partials/header') %>
+
+<main class="pt-24 px-container-margin max-w-4xl mx-auto">
+  <div class="flex items-center justify-between mb-stack-lg">
+    <h2 class="font-headline-lg-mobile text-headline-lg-mobile text-on-surface">All Documents</h2>
+    <a href="/documents/upload" class="flex items-center gap-2 px-4 py-2 rounded-xl bg-primary text-on-primary hover:opacity-90 transition-opacity">
+      <span class="material-symbols-outlined text-[18px]">add</span>
+      <span class="font-label-md text-label-md">Upload</span>
+    </a>
+  </div>
+
+  <!-- Search Bar -->
+  <form action="/documents" method="GET" class="relative mb-stack-lg group">
+    <div class="absolute inset-y-0 left-4 flex items-center pointer-events-none text-outline">
+      <span class="material-symbols-outlined">search</span>
+    </div>
+    <input name="q" value="<%= searchQuery %>"
+      class="w-full pl-12 pr-4 py-4 bg-surface-container-low border-none rounded-2xl font-body-md focus:ring-2 focus:ring-primary transition-all placeholder:text-outline/60"
+      placeholder="Search documents..."/>
+  </form>
+
+  <!-- Filter Chips -->
+  <div class="flex gap-2 overflow-x-auto pb-4 mb-stack-md hide-scrollbar">
+    <% ['All', 'Identity', 'Finance', 'Education', 'Medical', 'Travel', 'Legal', 'Other'].forEach(cat => { %>
+    <a href="/documents?category=<%= cat %><%= searchQuery ? '&q=' + searchQuery : '' %>"
+      class="whitespace-nowrap px-4 py-2 rounded-full font-label-md text-label-md transition-colors
+        <%= activeCategory === cat ? 'bg-primary text-on-primary' : 'bg-surface-container text-on-surface-variant hover:bg-surface-container-high' %>">
+      <%= cat %>
+    </a>
+    <% }) %>
+  </div>
+
+  <!-- Document Grid -->
+  <% if (documents.length === 0) { %>
+  <div class="flex flex-col items-center justify-center py-20 gap-4">
+    <div class="w-20 h-20 bg-surface-container rounded-full flex items-center justify-center">
+      <span class="material-symbols-outlined text-on-surface-variant text-[40px]">folder_open</span>
+    </div>
+    <h3 class="font-headline-md text-headline-md text-on-surface">No documents found</h3>
+    <p class="font-body-md text-on-surface-variant text-center">
+      <%= searchQuery ? 'Try a different search term.' : 'Upload your first document to get started.' %>
+    </p>
+    <a href="/documents/upload" class="bg-primary text-on-primary px-6 py-3 rounded-xl font-label-md hover:opacity-90 transition-opacity flex items-center gap-2">
+      <span class="material-symbols-outlined text-[20px]">upload_file</span>
+      Upload Document
+    </a>
+  </div>
+  <% } else { %>
+  <div class="grid grid-cols-1 md:grid-cols-2 lg:grid-cols-3 gap-gutter pb-8">
+    <% documents.forEach(doc => { %>
+    <a href="/documents/<%= doc.id %>"
+      class="bg-surface-container-lowest p-stack-md rounded-[24px] border border-outline-variant/30 doc-card-shadow flex flex-col gap-4 hover:scale-[0.98] transition-transform duration-200">
+      <div class="flex justify-between items-start">
+        <div class="w-12 h-12 rounded-xl bg-surface-container-low flex items-center justify-center text-primary">
+          <span class="material-symbols-outlined text-[28px]"><%= doc.category_icon %></span>
+        </div>
+        <% if (doc.computed_status === 'verified') { %>
+        <span class="px-3 py-1 rounded-full bg-secondary-container/20 text-on-secondary-container font-label-sm text-label-sm flex items-center gap-1">
+          <span class="material-symbols-outlined text-sm" style="font-variation-settings: 'FILL' 1;">verified</span>
+          Verified
+        </span>
+        <% } else if (doc.computed_status === 'expiring') { %>
+        <span class="px-3 py-1 rounded-full bg-error-container/40 text-error font-label-sm text-label-sm flex items-center gap-1">
+          <span class="material-symbols-outlined text-sm" style="font-variation-settings: 'FILL' 1;">warning</span>
+          Expiring
+        </span>
+        <% } else if (doc.computed_status === 'expired') { %>
+        <span class="px-3 py-1 rounded-full bg-error-container text-on-error-container font-label-sm text-label-sm">Expired</span>
+        <% } else { %>
+        <span class="px-3 py-1 rounded-full bg-surface-container text-on-surface-variant font-label-sm text-label-sm">Pending</span>
+        <% } %>
+      </div>
+      <div>
+        <h3 class="font-body-lg text-body-lg text-on-surface font-semibold truncate"><%= doc.title %></h3>
+        <p class="font-label-sm text-label-sm text-on-surface-variant"><%= doc.category %> · <%= doc.mime_label %> · <%= doc.file_size_label %></p>
+      </div>
+      <% if (doc.expires_at && doc.computed_status === 'expiring') { %>
+      <div class="mt-auto pt-2 border-t border-outline-variant/20">
+        <p class="font-label-sm text-label-sm text-error">Expires in <%= doc.days_until_expiry %> days</p>
+      </div>
+      <% } %>
+      <% if (doc.tags && doc.tags.length > 0) { %>
+      <div class="flex flex-wrap gap-1 mt-auto">
+        <% doc.tags.slice(0, 2).forEach(tag => { %>
+        <span class="px-2 py-0.5 rounded bg-surface-container text-outline font-label-sm text-label-sm">#<%= tag %></span>
+        <% }) %>
+      </div>
+      <% } %>
+    </a>
+    <% }) %>
+  </div>
+  <% } %>
+</main>
+
+<%- include('partials/nav', { activePage: 'documents' }) %>
+</body>
+</html>

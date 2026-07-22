@@ -1,0 +1,138 @@
+<%- include('partials/head', { pageTitle: document.title }) %>
+<body class="bg-background text-on-surface min-h-screen pb-32">
+
+<%- include('partials/header') %>
+
+<main class="pt-24 px-container-margin max-w-2xl mx-auto space-y-6">
+  <!-- Back + Title -->
+  <div class="flex items-center gap-4">
+    <a href="/documents" class="w-10 h-10 flex items-center justify-center rounded-full bg-surface-container hover:opacity-80 transition-opacity">
+      <span class="material-symbols-outlined text-primary">arrow_back</span>
+    </a>
+    <h2 class="font-headline-lg-mobile text-headline-lg-mobile text-on-surface flex-1 truncate"><%= document.title %></h2>
+  </div>
+
+  <!-- Document Preview Card -->
+  <div class="bg-surface-container-lowest rounded-[24px] overflow-hidden border border-outline-variant/30 shadow-sm">
+    <!-- Preview Area -->
+    <div class="h-56 bg-gradient-to-br from-surface-container to-surface-container-high flex items-center justify-center relative">
+      <div class="absolute inset-0 flex flex-col items-center justify-center gap-4">
+        <div class="w-20 h-20 bg-surface/90 rounded-2xl flex items-center justify-center shadow-lg">
+          <span class="material-symbols-outlined text-primary text-[44px]" style="font-variation-settings: 'FILL' 1;">
+            <%= document.category_icon %>
+          </span>
+        </div>
+        <span class="bg-secondary text-on-secondary px-3 py-1 rounded-full font-label-sm text-label-sm uppercase tracking-wider flex items-center gap-1">
+          <span class="material-symbols-outlined text-[14px]">verified</span>
+          Secure Vaulted
+        </span>
+      </div>
+    </div>
+    <!-- Meta -->
+    <div class="p-stack-md space-y-3">
+      <div class="flex justify-between items-start">
+        <div>
+          <h3 class="font-headline-md text-body-lg font-bold text-on-surface"><%= document.title %></h3>
+          <p class="font-label-md text-on-surface-variant"><%= document.original_filename %></p>
+        </div>
+        <% if (document.computed_status === 'verified') { %>
+        <span class="px-3 py-1 rounded-full bg-secondary-container/20 text-on-secondary-container font-label-sm text-label-sm flex items-center gap-1">
+          <span class="material-symbols-outlined text-sm" style="font-variation-settings: 'FILL' 1;">verified</span>
+          Verified
+        </span>
+        <% } else if (document.computed_status === 'expiring') { %>
+        <span class="px-3 py-1 rounded-full bg-error-container/40 text-error font-label-sm text-label-sm flex items-center gap-1">
+          <span class="material-symbols-outlined text-sm" style="font-variation-settings: 'FILL' 1;">warning</span>
+          Expiring Soon
+        </span>
+        <% } %>
+      </div>
+      <div class="grid grid-cols-2 gap-3 text-sm">
+        <div class="bg-surface-container rounded-xl p-3">
+          <p class="font-label-sm text-on-surface-variant">Category</p>
+          <p class="font-label-md font-semibold text-on-surface"><%= document.category %></p>
+        </div>
+        <div class="bg-surface-container rounded-xl p-3">
+          <p class="font-label-sm text-on-surface-variant">Type & Size</p>
+          <p class="font-label-md font-semibold text-on-surface"><%= document.mime_label %> · <%= document.file_size_label %></p>
+        </div>
+        <div class="bg-surface-container rounded-xl p-3">
+          <p class="font-label-sm text-on-surface-variant">Uploaded</p>
+          <p class="font-label-md font-semibold text-on-surface"><%= new Date(document.created_at).toLocaleDateString('en-US', { month: 'short', day: 'numeric', year: 'numeric' }) %></p>
+        </div>
+        <% if (document.expires_at) { %>
+        <div class="bg-<%= document.computed_status === 'expiring' ? 'error-container/30' : 'surface-container' %> rounded-xl p-3">
+          <p class="font-label-sm text-on-surface-variant">Expires</p>
+          <p class="font-label-md font-semibold text-<%= document.computed_status === 'expiring' ? 'error' : 'on-surface' %>">
+            <%= new Date(document.expires_at).toLocaleDateString('en-US', { month: 'short', day: 'numeric', year: 'numeric' }) %>
+            <% if (document.days_until_expiry !== null && document.days_until_expiry <= 30) { %>
+            (<%= document.days_until_expiry %>d)
+            <% } %>
+          </p>
+        </div>
+        <% } %>
+      </div>
+      <% if (document.tags && document.tags.length > 0) { %>
+      <div class="flex flex-wrap gap-1">
+        <% document.tags.forEach(tag => { %>
+        <span class="px-2 py-0.5 rounded bg-surface-container text-outline font-label-sm text-label-sm">#<%= tag %></span>
+        <% }) %>
+      </div>
+      <% } %>
+    </div>
+  </div>
+
+  <!-- Actions -->
+  <div class="grid grid-cols-2 gap-gutter">
+    <a href="/documents/<%= document.id %>/download"
+      class="flex items-center justify-center gap-2 py-4 rounded-xl bg-primary text-on-primary font-label-md hover:opacity-90 transition-opacity shadow-sm shadow-primary/20">
+      <span class="material-symbols-outlined text-[20px]">download</span>
+      Download
+    </a>
+    <a href="/share/<%= document.id %>"
+      class="flex items-center justify-center gap-2 py-4 rounded-xl border border-primary text-primary font-label-md hover:bg-primary/5 transition-colors">
+      <span class="material-symbols-outlined text-[20px]">share</span>
+      Share
+    </a>
+  </div>
+
+  <!-- Delete -->
+  <form method="POST" action="/documents/<%= document.id %>/delete" onsubmit="return confirm('Delete this document? This cannot be undone.')">
+    <button type="submit"
+      class="w-full flex items-center justify-center gap-2 py-4 rounded-xl border border-error/30 text-error font-label-md hover:bg-error-container/20 transition-colors">
+      <span class="material-symbols-outlined text-[20px]">delete</span>
+      Delete Document
+    </button>
+  </form>
+
+  <!-- Active Shares -->
+  <% if (shares.length > 0) { %>
+  <section>
+    <h3 class="font-headline-md text-headline-md-mobile text-on-surface mb-4">Active Share Links</h3>
+    <div class="space-y-3">
+      <% shares.forEach(share => { %>
+      <div class="bg-surface-container-lowest rounded-xl border border-outline-variant/30 p-stack-md flex items-center gap-3">
+        <div class="w-10 h-10 bg-primary/10 rounded-lg flex items-center justify-center">
+          <span class="material-symbols-outlined text-primary text-[20px]">link</span>
+        </div>
+        <div class="flex-1 min-w-0">
+          <p class="font-label-md font-semibold text-on-surface truncate">
+            /shared/public/<%= share.share_token.substring(0, 12) %>...
+          </p>
+          <p class="font-label-sm text-on-surface-variant">
+            Created <%= new Date(share.created_at).toLocaleDateString() %>
+            <% if (share.expires_at) { %> · Expires <%= new Date(share.expires_at).toLocaleDateString() %><% } %>
+            <% if (share.view_once) { %> · One-time<% } %>
+            <% if (share.viewed_at) { %> · <span class="text-error">Used</span><% } %>
+          </p>
+        </div>
+      </div>
+      <% }) %>
+    </div>
+  </section>
+  <% } %>
+</main>
+
+<%- include('partials/nav', { activePage: 'documents' }) %>
+</body>
+</html>
