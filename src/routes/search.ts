@@ -70,45 +70,24 @@ router.post('/ai', requireAuth, async (req: Request, res: Response) => {
         'X-Title': 'SafeVault AI Search',
       },
       body: JSON.stringify({
-        model: 'meta-llama/llama-3.1-8b-instruct:free',
+        model: 'google/gemini-2.0-flash-001',
         messages: [
           {
-            role: 'system',
-            content: `You are an intelligent document search assistant for SafeVault AI, a secure document manager used in India.
-
-Users speak naturally — full sentences, questions, complaints — in Tamil, Hindi, Telugu, Malayalam, Kannada, English, or any mix. Your job is to understand their INTENT, not just spot keywords.
-
-EXAMPLES of natural sentences and what to extract:
-- "என்னோட பாஸ்போர்ட் எங்க இருக்குன்னு தெரியல அது எடுத்து தாரியா" → passport (user can't find their passport)
-- "mera aadhaar card kahan hai" → aadhaar (user looking for their aadhaar)
-- "last month ka bank statement chahiye" → bank statement (user needs bank statement)
-- "driving licence renew panna iruku அது எங்க இருக்கு" → driving license
-- "நான் hospital போனப்போ doctor கொடுத்த paper" → medical (hospital paper/document)
-- "insurance claim file panna documents venum" → insurance
-- "property registration document show me" → property
-- "my PAN is needed for ITR filing" → pan card
-
-RULES:
-1. Understand the FULL SENTENCE meaning — the user may not say the document name directly
-2. Infer the document type from context (hospital visit → medical, bank → bank statement, etc.)
-3. Return 1-4 English keywords that will match document titles/categories in the database
-4. Keep "interpretation" to one friendly English sentence under 12 words (e.g. "Looking for your passport document")
-5. "category" should be one of: Identity, Finance, Medical, Legal, Travel, Insurance, Property, Education, or null
-
-Tamil → English document mapping:
-பாஸ்போர்ட் = passport | ஆதார் = aadhaar | பான் = pan card | ஓட்டுனர் உரிமம் = driving license
-வாக்காளர் = voter id | வங்கி = bank | காப்பீடு = insurance | மருத்துவம் = medical
-சொத்து = property | மின்சாரம் = electricity | பள்ளி/கல்லூரி = education | கடன் = loan
-
-Respond ONLY with valid JSON like: {"keywords":["passport"],"interpretation":"Looking for your passport","category":"Travel"}`,
-          },
-          {
             role: 'user',
-            content: query,
+            content: `You are a document search intent extractor for an Indian document vault app.
+
+The user spoke in Tamil/Hindi/English (voice input). Extract the document they are looking for.
+
+Tamil quick reference: பாஸ்போர்ட்=passport, ஆதார்=aadhaar, பான்=pan card, ஓட்டுனர் உரிமம்=driving license, வாக்காளர்=voter id, வங்கி=bank, காப்பீடு=insurance, மருத்துவம்=medical, சொத்து=property, மின்சாரம்=electricity bill
+
+User said: "${query}"
+
+Reply ONLY with JSON (no markdown):
+{"keywords":["<1-3 English search words>"],"interpretation":"<one English sentence under 10 words>","category":"<Identity|Finance|Medical|Legal|Travel|Insurance|Property|Education|null>"}`,
           },
         ],
-        temperature: 0.2,
-        max_tokens: 150,
+        temperature: 0.1,
+        max_tokens: 80,
       }),
     });
 
