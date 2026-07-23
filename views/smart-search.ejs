@@ -3,64 +3,428 @@
 
 <%- include('partials/header') %>
 
-<main class="pt-24 px-container-margin max-w-2xl mx-auto">
-  <h2 class="font-headline-lg-mobile text-headline-lg-mobile text-on-surface mb-stack-lg">Smart Search</h2>
+<main class="pt-20 px-4 max-w-2xl mx-auto">
+
+  <!-- Title -->
+  <div class="flex items-center justify-between mb-4 pt-2">
+    <div>
+      <h2 class="font-headline-lg-mobile text-headline-lg-mobile text-on-surface">Smart Search</h2>
+      <p class="font-label-md text-on-surface-variant text-sm mt-0.5">Voice · AI · Multilingual</p>
+    </div>
+    <!-- Language selector -->
+    <div class="relative">
+      <button id="langBtn" onclick="toggleLangMenu()"
+        class="flex items-center gap-1.5 px-3 py-2 bg-surface-container rounded-xl border border-outline-variant/30 text-label-md font-medium text-on-surface-variant hover:bg-surface-container-high transition-all">
+        <span class="material-symbols-outlined text-[16px]">language</span>
+        <span id="langLabel">EN</span>
+        <span class="material-symbols-outlined text-[14px]">expand_more</span>
+      </button>
+      <div id="langMenu" class="hidden absolute right-0 top-full mt-1 bg-surface-container-lowest border border-outline-variant/30 rounded-xl shadow-lg z-50 min-w-[140px] overflow-hidden">
+        <button onclick="selectLang('en-IN','EN','English')" class="w-full text-left px-4 py-2.5 font-label-md text-on-surface hover:bg-surface-container transition-colors flex items-center gap-2">
+          <span>🇮🇳</span> English
+        </button>
+        <button onclick="selectLang('ta-IN','தமிழ்','Tamil')" class="w-full text-left px-4 py-2.5 font-label-md text-on-surface hover:bg-surface-container transition-colors flex items-center gap-2">
+          <span>🇮🇳</span> தமிழ்
+        </button>
+        <button onclick="selectLang('hi-IN','हिंदी','Hindi')" class="w-full text-left px-4 py-2.5 font-label-md text-on-surface hover:bg-surface-container transition-colors flex items-center gap-2">
+          <span>🇮🇳</span> हिंदी
+        </button>
+        <button onclick="selectLang('te-IN','తెలుగు','Telugu')" class="w-full text-left px-4 py-2.5 font-label-md text-on-surface hover:bg-surface-container transition-colors flex items-center gap-2">
+          <span>🇮🇳</span> తెలుగు
+        </button>
+        <button onclick="selectLang('ml-IN','മലയാളം','Malayalam')" class="w-full text-left px-4 py-2.5 font-label-md text-on-surface hover:bg-surface-container transition-colors flex items-center gap-2">
+          <span>🇮🇳</span> മലയാളം
+        </button>
+        <button onclick="selectLang('kn-IN','ಕನ್ನಡ','Kannada')" class="w-full text-left px-4 py-2.5 font-label-md text-on-surface hover:bg-surface-container transition-colors flex items-center gap-2">
+          <span>🇮🇳</span> ಕನ್ನಡ
+        </button>
+      </div>
+    </div>
+  </div>
 
   <!-- Search Bar -->
-  <form action="/search" method="GET" class="relative mb-stack-lg">
-    <div class="absolute inset-y-0 left-4 flex items-center pointer-events-none">
-      <span class="material-symbols-outlined text-outline">search</span>
+  <div class="relative mb-3">
+    <div class="absolute inset-y-0 left-4 flex items-center pointer-events-none z-10">
+      <span class="material-symbols-outlined text-outline" id="searchIcon">search</span>
     </div>
-    <input name="q" value="<%= query %>" autofocus
-      class="w-full pl-12 pr-14 py-4 bg-surface-container-low border-2 border-transparent rounded-2xl font-body-md focus:outline-none focus:border-primary transition-all placeholder:text-outline/60"
-      placeholder="Search by title, category, tag..."/>
-    <button type="submit" class="absolute inset-y-0 right-3 flex items-center">
-      <span class="material-symbols-outlined text-primary/40 hover:text-primary transition-colors">document_scanner</span>
-    </button>
-  </form>
+    <input id="searchInput" type="text" value="<%= query %>" autofocus
+      class="w-full pl-12 pr-28 py-4 bg-surface-container-low border-2 border-transparent rounded-2xl font-body-md focus:outline-none focus:border-primary transition-all placeholder:text-outline/60 text-on-surface"
+      placeholder="Search documents..."
+      oninput="onSearchInput(this.value)"
+      onkeydown="if(event.key==='Enter'){triggerAISearch()}"/>
 
-  <!-- Results or Suggestions -->
+    <!-- Right buttons: voice + search -->
+    <div class="absolute inset-y-0 right-2 flex items-center gap-1">
+      <!-- Voice button -->
+      <button id="voiceBtn" onclick="startVoice()"
+        class="w-10 h-10 flex items-center justify-center rounded-xl hover:bg-surface-container transition-all"
+        title="Voice search">
+        <span id="voiceIcon" class="material-symbols-outlined text-[22px] text-on-surface-variant">mic</span>
+      </button>
+      <!-- AI Search button -->
+      <button onclick="triggerAISearch()"
+        class="w-10 h-10 flex items-center justify-center rounded-xl bg-primary/10 hover:bg-primary/20 transition-all"
+        title="AI Search">
+        <span class="material-symbols-outlined text-[22px] text-primary">auto_awesome</span>
+      </button>
+    </div>
+  </div>
+
+  <!-- Voice status -->
+  <div id="voiceStatus" class="hidden mb-3 px-4 py-2.5 bg-primary/10 border border-primary/20 rounded-xl flex items-center gap-2">
+    <div class="flex gap-0.5 items-end h-4">
+      <div class="w-1 bg-primary rounded-full animate-bounce" style="animation-delay:0ms;height:8px"></div>
+      <div class="w-1 bg-primary rounded-full animate-bounce" style="animation-delay:100ms;height:14px"></div>
+      <div class="w-1 bg-primary rounded-full animate-bounce" style="animation-delay:200ms;height:10px"></div>
+      <div class="w-1 bg-primary rounded-full animate-bounce" style="animation-delay:300ms;height:16px"></div>
+      <div class="w-1 bg-primary rounded-full animate-bounce" style="animation-delay:400ms;height:8px"></div>
+    </div>
+    <span id="voiceStatusText" class="font-label-md text-primary">Listening...</span>
+    <button onclick="stopVoice()" class="ml-auto">
+      <span class="material-symbols-outlined text-[18px] text-primary">stop_circle</span>
+    </button>
+  </div>
+
+  <!-- AI interpretation banner -->
+  <% if (aiMode && aiInterpretation) { %>
+  <div class="mb-3 px-4 py-2.5 bg-secondary/10 border border-secondary/20 rounded-xl flex items-center gap-2">
+    <span class="material-symbols-outlined text-[18px] text-secondary">auto_awesome</span>
+    <span class="font-label-md text-secondary"><%= aiInterpretation %></span>
+  </div>
+  <% } %>
+
+  <!-- Quick filter chips (common doc types) -->
+  <div class="flex gap-2 overflow-x-auto hide-scrollbar mb-3 pb-1" id="quickChips">
+    <% const quickTypes = [
+      {label:'Passport', icon:'travel', q:'passport'},
+      {label:'Aadhaar', icon:'fingerprint', q:'aadhaar'},
+      {label:'PAN Card', icon:'credit_card', q:'pan'},
+      {label:'Driving License', icon:'directions_car', q:'driving license'},
+      {label:'Voter ID', icon:'how_to_vote', q:'voter'},
+      {label:'Bank', icon:'account_balance', q:'bank'},
+      {label:'Insurance', icon:'health_and_safety', q:'insurance'},
+      {label:'Medical', icon:'medical_information', q:'medical'},
+      {label:'Property', icon:'home', q:'property'},
+      {label:'Bills', icon:'receipt_long', q:'bill'},
+    ]; %>
+    <% quickTypes.forEach(chip => { %>
+    <button onclick="quickSearch('<%= chip.q %>')"
+      class="flex-shrink-0 flex items-center gap-1.5 px-3 py-1.5 rounded-full border text-label-md font-medium transition-all
+        <%= query === chip.q ? 'bg-primary text-white border-primary' : 'bg-surface-container-lowest border-outline-variant/40 text-on-surface-variant hover:border-primary/40 hover:text-primary' %>">
+      <span class="material-symbols-outlined text-[14px]"><%= chip.icon %></span>
+      <%= chip.label %>
+    </button>
+    <% }) %>
+  </div>
+
+  <!-- Filter row: file type + category -->
+  <div class="flex gap-2 overflow-x-auto hide-scrollbar mb-4 pb-1">
+    <!-- File type filters -->
+    <% const types = [{key:'pdf',label:'PDF',icon:'picture_as_pdf'},{key:'image',label:'Image',icon:'image'},{key:'doc',label:'Doc',icon:'description'}]; %>
+    <% types.forEach(t => { %>
+    <a href="/search?q=<%= encodeURIComponent(query) %>&type=<%= activeType === t.key ? '' : t.key %>&category=<%= encodeURIComponent(activeCategory) %>"
+      class="flex-shrink-0 flex items-center gap-1 px-2.5 py-1 rounded-full border text-label-sm font-medium transition-all
+        <%= activeType === t.key ? 'bg-primary/10 border-primary text-primary' : 'border-outline-variant/30 text-on-surface-variant hover:border-primary/30' %>">
+      <span class="material-symbols-outlined text-[13px]"><%= t.icon %></span>
+      <%= t.label %>
+    </a>
+    <% }) %>
+
+    <!-- Divider -->
+    <% if (categories.length > 0) { %>
+    <div class="w-px bg-outline-variant/30 mx-1 self-stretch"></div>
+    <!-- Category filters from user's actual data -->
+    <% categories.slice(0,5).forEach(cat => { %>
+    <a href="/search?q=<%= encodeURIComponent(query) %>&type=<%= encodeURIComponent(activeType) %>&category=<%= activeCategory === cat ? '' : encodeURIComponent(cat) %>"
+      class="flex-shrink-0 px-2.5 py-1 rounded-full border text-label-sm font-medium transition-all
+        <%= activeCategory === cat ? 'bg-primary/10 border-primary text-primary' : 'border-outline-variant/30 text-on-surface-variant hover:border-primary/30' %>">
+      <%= cat %>
+    </a>
+    <% }) %>
+    <% } %>
+  </div>
+
+  <!-- Recent searches (rendered by JS) -->
+  <div id="recentSection" class="<%= query ? 'hidden' : '' %>">
+    <div id="recentContainer"></div>
+  </div>
+
+  <!-- Results -->
   <% if (!query) { %>
-  <div class="flex flex-col items-center justify-center py-16 gap-4 text-center">
-    <div class="w-16 h-16 bg-surface-container rounded-full flex items-center justify-center">
-      <span class="material-symbols-outlined text-primary text-[32px]">manage_search</span>
+  <!-- Empty state: no search yet -->
+  <div id="emptyState" class="flex flex-col items-center justify-center py-12 gap-4 text-center">
+    <div class="w-20 h-20 bg-primary/10 rounded-full flex items-center justify-center">
+      <span class="material-symbols-outlined text-primary text-[40px]">manage_search</span>
     </div>
-    <h3 class="font-headline-md text-headline-md text-on-surface">Search your vault</h3>
-    <p class="font-body-md text-on-surface-variant">Find documents by title, category, or tags.</p>
-  </div>
-  <% } else if (documents.length === 0) { %>
-  <div class="flex flex-col items-center justify-center py-16 gap-4 text-center">
-    <div class="w-16 h-16 bg-surface-container rounded-full flex items-center justify-center">
-      <span class="material-symbols-outlined text-on-surface-variant text-[32px]">search_off</span>
+    <div>
+      <h3 class="font-headline-md text-headline-md text-on-surface mb-1">Search your vault</h3>
+      <p class="font-body-md text-on-surface-variant text-sm">Type, tap a chip, or tap 🎤 to search by voice</p>
     </div>
-    <h3 class="font-headline-md text-headline-md text-on-surface">No results for "<%= query %>"</h3>
-    <p class="font-body-md text-on-surface-variant">Try a different keyword or category.</p>
-  </div>
-  <% } else { %>
-  <div class="mb-4">
-    <p class="font-label-md text-on-surface-variant"><%= documents.length %> result<%= documents.length !== 1 ? 's' : '' %> for "<%= query %>"</p>
-  </div>
-  <div class="space-y-3">
-    <% documents.forEach(doc => { %>
-    <a href="/documents/<%= doc.id %>"
-      class="flex items-center gap-4 p-stack-md bg-surface-container-lowest rounded-[20px] border border-outline-variant/30 hover:border-primary/30 hover:shadow-sm transition-all">
-      <div class="w-12 h-12 rounded-xl bg-surface-container flex items-center justify-center text-primary flex-shrink-0">
-        <span class="material-symbols-outlined text-[24px]">description</span>
+    <!-- Feature highlights -->
+    <div class="grid grid-cols-3 gap-3 w-full mt-2">
+      <div class="bg-surface-container-lowest border border-outline-variant/20 rounded-2xl p-3 flex flex-col items-center gap-2">
+        <span class="material-symbols-outlined text-primary text-[28px]">mic</span>
+        <p class="font-label-sm text-on-surface-variant text-center">Voice Search</p>
       </div>
+      <div class="bg-surface-container-lowest border border-outline-variant/20 rounded-2xl p-3 flex flex-col items-center gap-2">
+        <span class="material-symbols-outlined text-secondary text-[28px]">translate</span>
+        <p class="font-label-sm text-on-surface-variant text-center">Tamil & More</p>
+      </div>
+      <div class="bg-surface-container-lowest border border-outline-variant/20 rounded-2xl p-3 flex flex-col items-center gap-2">
+        <span class="material-symbols-outlined text-tertiary text-[28px]">auto_awesome</span>
+        <p class="font-label-sm text-on-surface-variant text-center">AI Powered</p>
+      </div>
+    </div>
+  </div>
+
+  <% } else if (documents.length === 0) { %>
+  <!-- No results -->
+  <div class="flex flex-col items-center justify-center py-12 gap-4 text-center">
+    <div class="w-20 h-20 bg-surface-container rounded-full flex items-center justify-center">
+      <span class="material-symbols-outlined text-on-surface-variant text-[40px]">search_off</span>
+    </div>
+    <div>
+      <h3 class="font-headline-md text-headline-md text-on-surface mb-1">No results</h3>
+      <p class="font-body-md text-on-surface-variant text-sm">Nothing found for "<%= query %>". Try voice search or a different keyword.</p>
+    </div>
+    <button onclick="triggerAISearch()" class="flex items-center gap-2 px-5 py-2.5 bg-primary text-white rounded-full font-label-md hover:bg-primary/90 transition-all">
+      <span class="material-symbols-outlined text-[18px]">auto_awesome</span>
+      Try AI Search
+    </button>
+  </div>
+
+  <% } else { %>
+  <!-- Results header -->
+  <div class="flex items-center justify-between mb-3">
+    <p class="font-label-md text-on-surface-variant">
+      <span class="text-on-surface font-semibold"><%= documents.length %></span>
+      result<%= documents.length !== 1 ? 's' : '' %>
+      <% if (aiMode) { %><span class="ml-1 text-primary">· AI</span><% } %>
+    </p>
+    <a href="/search" class="font-label-sm text-primary hover:underline">Clear</a>
+  </div>
+
+  <!-- Result cards -->
+  <div class="space-y-2.5">
+    <% documents.forEach((doc, idx) => { %>
+    <a href="/documents/<%= doc.id %>"
+      class="flex items-center gap-3 p-3.5 bg-surface-container-lowest rounded-2xl border border-outline-variant/20 hover:border-primary/30 hover:shadow-sm transition-all group">
+      <!-- Icon -->
+      <div class="w-11 h-11 rounded-xl bg-surface-container flex items-center justify-center flex-shrink-0 group-hover:bg-primary/10 transition-colors">
+        <span class="material-symbols-outlined text-[22px] <%= doc.mime_color %>"
+          style="font-variation-settings:'FILL' 1"><%= doc.mime_icon %></span>
+      </div>
+      <!-- Info -->
       <div class="flex-1 min-w-0">
         <h4 class="font-body-md font-semibold text-on-surface truncate"><%= doc.title %></h4>
-        <p class="font-label-sm text-on-surface-variant">
-          <%= doc.category %> · <%= doc.mime_label %> · <%= doc.file_size_label %>
-          <% if (doc.tags && doc.tags.length > 0) { %> · <%= doc.tags.join(', ') %><% } %>
-        </p>
+        <div class="flex items-center gap-1.5 flex-wrap mt-0.5">
+          <span class="font-label-sm text-on-surface-variant"><%= doc.mime_label %></span>
+          <span class="text-outline-variant">·</span>
+          <span class="font-label-sm text-on-surface-variant"><%= doc.file_size_label %></span>
+          <% if (doc.category) { %>
+          <span class="text-outline-variant">·</span>
+          <span class="font-label-sm text-primary/80 bg-primary/8 px-1.5 py-0.5 rounded-full"><%= doc.category %></span>
+          <% } %>
+        </div>
+        <% if (doc.tags && doc.tags.length > 0) { %>
+        <div class="flex gap-1 mt-1 flex-wrap">
+          <% doc.tags.slice(0,3).forEach(tag => { %>
+          <span class="font-label-sm text-on-surface-variant bg-surface-container px-1.5 py-0.5 rounded-full">#<%= tag %></span>
+          <% }) %>
+        </div>
+        <% } %>
       </div>
-      <span class="material-symbols-outlined text-on-surface-variant flex-shrink-0">chevron_right</span>
+      <!-- Time + chevron -->
+      <div class="flex flex-col items-end gap-1 flex-shrink-0">
+        <span class="font-label-sm text-on-surface-variant text-xs"><%= doc.time_ago %></span>
+        <span class="material-symbols-outlined text-[18px] text-on-surface-variant group-hover:text-primary transition-colors">chevron_right</span>
+      </div>
     </a>
     <% }) %>
   </div>
   <% } %>
+
 </main>
 
 <%- include('partials/nav', { activePage: 'search' }) %>
+
+<script>
+// ── State ──────────────────────────────────────────────────────────────
+let currentLang = localStorage.getItem('svSearchLang') || 'en-IN';
+let currentLangLabel = localStorage.getItem('svSearchLangLabel') || 'EN';
+let recognition = null;
+let isListening = false;
+
+// Apply stored language on load
+document.getElementById('langLabel').textContent = currentLangLabel;
+
+// ── Language ───────────────────────────────────────────────────────────
+function toggleLangMenu() {
+  document.getElementById('langMenu').classList.toggle('hidden');
+}
+document.addEventListener('click', (e) => {
+  if (!e.target.closest('#langBtn') && !e.target.closest('#langMenu')) {
+    document.getElementById('langMenu').classList.add('hidden');
+  }
+});
+function selectLang(code, label, name) {
+  currentLang = code;
+  currentLangLabel = label;
+  localStorage.setItem('svSearchLang', code);
+  localStorage.setItem('svSearchLangLabel', label);
+  document.getElementById('langLabel').textContent = label;
+  document.getElementById('langMenu').classList.add('hidden');
+  document.getElementById('searchInput').placeholder = `Search in ${name}...`;
+}
+
+// ── Recent searches ────────────────────────────────────────────────────
+function getRecent() {
+  try { return JSON.parse(localStorage.getItem('svRecentSearches') || '[]'); } catch { return []; }
+}
+function saveRecent(q) {
+  if (!q || q.length < 2) return;
+  let recent = getRecent().filter(r => r.toLowerCase() !== q.toLowerCase());
+  recent.unshift(q);
+  recent = recent.slice(0, 8);
+  localStorage.setItem('svRecentSearches', JSON.stringify(recent));
+}
+function clearRecent() {
+  localStorage.removeItem('svRecentSearches');
+  renderRecent();
+}
+function renderRecent() {
+  const container = document.getElementById('recentContainer');
+  const recent = getRecent();
+  if (!recent.length) { container.innerHTML = ''; return; }
+  container.innerHTML = `
+    <div class="flex items-center justify-between mb-2">
+      <p class="font-label-md text-on-surface-variant text-sm font-semibold">Recent</p>
+      <button onclick="clearRecent()" class="font-label-sm text-primary hover:underline text-xs">Clear all</button>
+    </div>
+    <div class="flex flex-col gap-1 mb-4">
+      ${recent.map(r => `
+        <button onclick="quickSearch('${r.replace(/'/g,"\\'")}') "
+          class="flex items-center gap-3 px-3 py-2.5 rounded-xl hover:bg-surface-container transition-all text-left w-full">
+          <span class="material-symbols-outlined text-[18px] text-on-surface-variant">history</span>
+          <span class="font-body-md text-on-surface flex-1 truncate">${r}</span>
+          <span class="material-symbols-outlined text-[16px] text-on-surface-variant">north_west</span>
+        </button>
+      `).join('')}
+    </div>`;
+}
+renderRecent();
+
+// ── Quick search ───────────────────────────────────────────────────────
+function quickSearch(q) {
+  document.getElementById('searchInput').value = q;
+  saveRecent(q);
+  document.getElementById('recentSection').classList.add('hidden');
+  triggerAISearch();
+}
+
+// ── Search input handler ───────────────────────────────────────────────
+function onSearchInput(val) {
+  const recent = document.getElementById('recentSection');
+  if (!val) {
+    recent.classList.remove('hidden');
+    renderRecent();
+  } else {
+    recent.classList.add('hidden');
+  }
+}
+
+// ── AI Search ──────────────────────────────────────────────────────────
+async function triggerAISearch() {
+  const q = document.getElementById('searchInput').value.trim();
+  if (!q) return;
+  saveRecent(q);
+
+  const icon = document.getElementById('searchIcon');
+  icon.textContent = 'sync';
+  icon.classList.add('animate-spin');
+
+  try {
+    const resp = await fetch('/search/ai', {
+      method: 'POST',
+      headers: { 'Content-Type': 'application/json' },
+      body: JSON.stringify({ query: q })
+    });
+    const data = await resp.json();
+    const keywords = (data.keywords || [q]).join(',');
+    const interpretation = data.interpretation || '';
+    const url = `/search?q=${encodeURIComponent(q)}&keywords=${encodeURIComponent(keywords)}&interpretation=${encodeURIComponent(interpretation)}&ai=1`;
+    window.location.href = url;
+  } catch {
+    window.location.href = `/search?q=${encodeURIComponent(q)}`;
+  }
+}
+
+// ── Voice Search ───────────────────────────────────────────────────────
+function startVoice() {
+  const SpeechRecognition = window.SpeechRecognition || window.webkitSpeechRecognition;
+  if (!SpeechRecognition) {
+    alert('Voice search is not supported in this browser. Please use Chrome or Edge.');
+    return;
+  }
+  if (isListening) { stopVoice(); return; }
+
+  recognition = new SpeechRecognition();
+  recognition.lang = currentLang;
+  recognition.continuous = false;
+  recognition.interimResults = true;
+  recognition.maxAlternatives = 3;
+
+  recognition.onstart = () => {
+    isListening = true;
+    document.getElementById('voiceStatus').classList.remove('hidden');
+    document.getElementById('voiceIcon').textContent = 'mic';
+    document.getElementById('voiceIcon').classList.add('text-primary');
+    document.getElementById('voiceStatusText').textContent = 'Listening... speak now';
+  };
+
+  recognition.onresult = (event) => {
+    let transcript = '';
+    for (let i = event.resultIndex; i < event.results.length; i++) {
+      transcript += event.results[i][0].transcript;
+    }
+    document.getElementById('searchInput').value = transcript;
+    document.getElementById('voiceStatusText').textContent = `Heard: "${transcript}"`;
+    if (event.results[event.results.length - 1].isFinal) {
+      stopVoice();
+      setTimeout(() => triggerAISearch(), 400);
+    }
+  };
+
+  recognition.onerror = (e) => {
+    stopVoice();
+    const msgs = {
+      'not-allowed': 'Microphone permission denied. Please allow microphone access.',
+      'no-speech': 'No speech detected. Please try again.',
+      'network': 'Network error during voice recognition.',
+    };
+    document.getElementById('voiceStatusText').textContent = msgs[e.error] || 'Voice error. Try again.';
+    document.getElementById('voiceStatus').classList.remove('hidden');
+    setTimeout(() => document.getElementById('voiceStatus').classList.add('hidden'), 3000);
+  };
+
+  recognition.onend = () => { if (isListening) stopVoice(); };
+
+  recognition.start();
+}
+
+function stopVoice() {
+  isListening = false;
+  if (recognition) { try { recognition.stop(); } catch {} recognition = null; }
+  document.getElementById('voiceStatus').classList.add('hidden');
+  document.getElementById('voiceIcon').textContent = 'mic';
+  document.getElementById('voiceIcon').classList.remove('text-primary');
+}
+
+// Save recent if page loaded with a query (non-AI direct search)
+<% if (query && !aiMode) { %>
+saveRecent('<%= query.replace(/'/g, "\\'") %>');
+<% } %>
+</script>
+
 </body>
 </html>
