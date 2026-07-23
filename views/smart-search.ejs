@@ -1,6 +1,26 @@
 <%- include('partials/head', { pageTitle: 'Smart Search' }) %>
 <body class="bg-background text-on-surface min-h-screen pb-32">
 
+<!-- AI Loading Overlay -->
+<div id="loadingOverlay" class="hidden fixed inset-0 z-[999] bg-background/90 backdrop-blur-sm flex flex-col items-center justify-center gap-5">
+  <div class="relative w-20 h-20">
+    <div class="absolute inset-0 rounded-full border-4 border-primary/20"></div>
+    <div class="absolute inset-0 rounded-full border-4 border-t-primary border-r-transparent border-b-transparent border-l-transparent animate-spin"></div>
+    <div class="absolute inset-0 flex items-center justify-center">
+      <span class="material-symbols-outlined text-primary text-[32px]" style="font-variation-settings:'FILL' 1">auto_awesome</span>
+    </div>
+  </div>
+  <div class="text-center px-8">
+    <p class="font-headline-md text-on-surface font-semibold mb-1">Understanding your request...</p>
+    <p id="loadingQuery" class="font-body-md text-on-surface-variant text-sm truncate max-w-xs"></p>
+  </div>
+  <div class="flex gap-1.5">
+    <div class="w-2 h-2 bg-primary rounded-full animate-bounce" style="animation-delay:0ms"></div>
+    <div class="w-2 h-2 bg-primary rounded-full animate-bounce" style="animation-delay:150ms"></div>
+    <div class="w-2 h-2 bg-primary rounded-full animate-bounce" style="animation-delay:300ms"></div>
+  </div>
+</div>
+
 <%- include('partials/header') %>
 
 <main class="pt-20 px-4 max-w-2xl mx-auto">
@@ -42,16 +62,16 @@
     </div>
   </div>
 
-  <!-- Search Bar -->
+  <!-- Search Bar (NO form — all submissions go through AI) -->
   <div class="relative mb-3">
     <div class="absolute inset-y-0 left-4 flex items-center pointer-events-none z-10">
       <span class="material-symbols-outlined text-outline" id="searchIcon">search</span>
     </div>
     <input id="searchInput" type="text" value="<%= query %>" autofocus
       class="w-full pl-12 pr-28 py-4 bg-surface-container-low border-2 border-transparent rounded-2xl font-body-md focus:outline-none focus:border-primary transition-all placeholder:text-outline/60 text-on-surface"
-      placeholder="Search documents..."
+      placeholder="Ask anything in any language..."
       oninput="onSearchInput(this.value)"
-      onkeydown="if(event.key==='Enter'){triggerAISearch()}"/>
+      onkeydown="if(event.key==='Enter'){event.preventDefault();triggerAISearch()}"/>
 
     <!-- Right buttons: voice + search -->
     <div class="absolute inset-y-0 right-2 flex items-center gap-1">
@@ -338,10 +358,7 @@ async function triggerAISearch() {
   const q = document.getElementById('searchInput').value.trim();
   if (!q) return;
   saveRecent(q);
-
-  const icon = document.getElementById('searchIcon');
-  icon.textContent = 'sync';
-  icon.classList.add('animate-spin');
+  showLoading(q);
 
   try {
     const resp = await fetch('/search/ai', {
@@ -357,6 +374,15 @@ async function triggerAISearch() {
   } catch {
     window.location.href = `/search?q=${encodeURIComponent(q)}`;
   }
+}
+
+// ── Loading overlay ────────────────────────────────────────────────────
+function showLoading(q) {
+  document.getElementById('loadingOverlay').classList.remove('hidden');
+  document.getElementById('loadingQuery').textContent = `"${q}"`;
+}
+function hideLoading() {
+  document.getElementById('loadingOverlay').classList.add('hidden');
 }
 
 // ── Voice Search ───────────────────────────────────────────────────────
@@ -420,9 +446,14 @@ function stopVoice() {
   document.getElementById('voiceIcon').classList.remove('text-primary');
 }
 
-// Save recent if page loaded with a query (non-AI direct search)
+// If page loaded with a raw query (e.g. user pressed Enter without AI), auto-process it now
 <% if (query && !aiMode) { %>
-saveRecent('<%= query.replace(/'/g, "\\'") %>');
+(function() {
+  // Immediately send through AI — don't leave user with raw no-results
+  const rawQ = '<%= query.replace(/\\/g, '\\\\').replace(/'/g, "\\'") %>';
+  saveRecent(rawQ);
+  triggerAISearch();
+})();
 <% } %>
 </script>
 
