@@ -1,0 +1,136 @@
+<%- include('partials/head', { pageTitle: 'Referral Program' }) %>
+<style>
+  .glass-card {
+    background:rgba(255,255,255,0.7);
+    backdrop-filter:blur(20px);
+    -webkit-backdrop-filter:blur(20px);
+    border:1px solid rgba(229,231,235,1);
+  }
+  .bento-grid { display:grid; grid-template-columns:repeat(2,1fr); gap:16px; }
+  .hide-scrollbar::-webkit-scrollbar{display:none}
+  .hide-scrollbar{-ms-overflow-style:none;scrollbar-width:none}
+</style>
+<body class="bg-background text-on-surface min-h-screen pb-32">
+
+<%- include('partials/header') %>
+
+<main class="pt-24 px-container-margin max-w-2xl mx-auto space-y-stack-lg">
+  <!-- Hero -->
+  <section class="text-center space-y-stack-md">
+    <div class="relative w-full rounded-[24px] overflow-hidden shadow-sm border border-outline-variant bg-gradient-to-br from-primary-container to-primary p-12 flex flex-col items-center gap-4">
+      <div class="w-24 h-24 bg-white/20 rounded-full flex items-center justify-center">
+        <span class="material-symbols-outlined text-white text-[48px]" style="font-variation-settings:'FILL' 1;">card_giftcard</span>
+      </div>
+      <div class="absolute inset-0 bg-gradient-to-t from-black/20 to-transparent"></div>
+    </div>
+    <div class="space-y-2">
+      <h2 class="font-headline-lg-mobile text-headline-lg-mobile text-primary">Invite to the Sanctuary</h2>
+      <p class="font-body-lg text-body-lg text-on-surface-variant max-w-md mx-auto">Share the gift of security and earn premium rewards.</p>
+    </div>
+  </section>
+
+  <!-- Rewards Callout -->
+  <section class="glass-card p-6 rounded-[24px] border-primary/10 text-center">
+    <div class="inline-flex items-center justify-center w-12 h-12 rounded-full bg-secondary-container text-on-secondary-container mb-4">
+      <span class="material-symbols-outlined" style="font-variation-settings:'FILL' 1;">card_giftcard</span>
+    </div>
+    <h3 class="font-headline-md text-headline-md text-primary mb-2">Give 1 Month, Get 1 Month</h3>
+    <p class="font-body-md text-body-md text-on-surface-variant">Every friend who joins SafeVault AI gets a free month of Premium, and so do you.</p>
+  </section>
+
+  <!-- Referral Code -->
+  <section class="space-y-stack-md">
+    <div class="glass-card p-stack-md rounded-[24px] flex items-center justify-between shadow-sm">
+      <div class="space-y-1">
+        <span class="font-label-sm text-label-sm text-outline uppercase tracking-wider">Your Referral Code</span>
+        <p class="font-headline-md text-headline-md text-primary tracking-widest" id="ref-code">VAULT-<%= (userName || 'USER').replace(/[^A-Z0-9]/gi,'').toUpperCase().substring(0,4) || '772X' %></p>
+      </div>
+      <button onclick="copyCode()" class="bg-primary text-on-primary px-6 py-3 rounded-xl font-label-md text-label-md hover:opacity-90 active:scale-95 transition-all flex items-center gap-2">
+        <span class="material-symbols-outlined text-[20px]">content_copy</span>
+        Copy Code
+      </button>
+    </div>
+    <button class="w-full bg-surface-container-high text-primary font-label-md text-label-md py-4 rounded-xl flex items-center justify-center gap-2 hover:bg-surface-container-highest transition-colors active:scale-[0.98]">
+      <span class="material-symbols-outlined">share</span>
+      Share Link
+    </button>
+    <!-- Social Sharing -->
+    <div class="flex justify-center gap-6 py-2">
+      <% [
+        { icon: 'chat', label: 'Message' },
+        { icon: 'send', label: 'Telegram' },
+        { icon: 'call', label: 'WhatsApp' }
+      ].forEach(s => { %>
+      <button class="flex flex-col items-center gap-1 group">
+        <div class="w-12 h-12 rounded-full bg-surface-container-low flex items-center justify-center group-hover:bg-primary-fixed transition-colors">
+          <span class="material-symbols-outlined text-primary"><%= s.icon %></span>
+        </div>
+        <span class="font-label-sm text-label-sm text-outline group-hover:text-primary"><%= s.label %></span>
+      </button>
+      <% }) %>
+    </div>
+  </section>
+
+  <!-- Stats Bento -->
+  <section class="space-y-stack-md">
+    <h3 class="font-label-md text-label-md text-outline px-2 uppercase tracking-widest">Your Impact</h3>
+    <div class="bento-grid">
+      <div class="glass-card p-6 rounded-[24px] space-y-2">
+        <span class="material-symbols-outlined text-secondary" style="font-variation-settings:'FILL' 1;">group</span>
+        <p class="font-headline-md text-headline-md text-on-surface">0</p>
+        <p class="font-label-sm text-label-sm text-on-surface-variant">Friends Joined</p>
+      </div>
+      <div class="glass-card p-6 rounded-[24px] space-y-2">
+        <span class="material-symbols-outlined text-primary" style="font-variation-settings:'FILL' 1;">verified</span>
+        <p class="font-headline-md text-headline-md text-on-surface">0</p>
+        <p class="font-label-sm text-label-sm text-on-surface-variant">Premium Days Earned</p>
+      </div>
+    </div>
+  </section>
+
+  <!-- How It Works -->
+  <section class="space-y-stack-md pb-8">
+    <h3 class="font-label-md text-label-md text-outline px-2 uppercase tracking-widest">How it works</h3>
+    <div class="space-y-4">
+      <% [
+        { n: 1, title: 'Send invite', desc: 'Share your unique code or link with friends who value privacy.' },
+        { n: 2, title: 'Friend signs up', desc: 'They create an account using your referral to start their secure journey.' },
+        { n: 3, title: 'Both get Premium', desc: 'Enjoy a full month of advanced AI features and encrypted storage on us.' }
+      ].forEach(s => { %>
+      <div class="flex items-start gap-4 p-4 rounded-2xl bg-surface-container-low border border-outline-variant/30">
+        <div class="w-8 h-8 rounded-full bg-primary text-on-primary flex items-center justify-center flex-shrink-0 font-bold"><%= s.n %></div>
+        <div class="space-y-1">
+          <p class="font-label-md text-label-md text-on-surface"><%= s.title %></p>
+          <p class="font-body-md text-body-md text-on-surface-variant"><%= s.desc %></p>
+        </div>
+      </div>
+      <% }) %>
+    </div>
+  </section>
+</main>
+
+<%- include('partials/nav', { activePage: 'referral' }) %>
+
+<script>
+  function copyCode() {
+    const code = document.getElementById('ref-code').innerText;
+    navigator.clipboard.writeText(code).then(() => {
+      const btn = event.currentTarget;
+      const orig = btn.innerHTML;
+      btn.innerHTML = '<span class="material-symbols-outlined text-[20px]">check</span> Copied!';
+      btn.classList.replace('bg-primary','bg-secondary');
+      setTimeout(() => { btn.innerHTML = orig; btn.classList.replace('bg-secondary','bg-primary'); }, 2000);
+    });
+  }
+  const observer = new IntersectionObserver(entries => {
+    entries.forEach(e => {
+      if (e.isIntersecting) { e.target.classList.add('opacity-100','translate-y-0'); e.target.classList.remove('opacity-0','translate-y-4'); }
+    });
+  }, { threshold: 0.1 });
+  document.querySelectorAll('section').forEach(s => {
+    s.classList.add('transition-all','duration-700','ease-out','opacity-0','translate-y-4');
+    observer.observe(s);
+  });
+</script>
+</body>
+</html>

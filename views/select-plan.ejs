@@ -1,0 +1,135 @@
+<%- include('partials/head', { pageTitle: 'Select Plan' }) %>
+<style>
+  .plan-card-active {
+    border: 2px solid #24389c;
+    box-shadow: 0 10px 25px -5px rgba(36,56,156,0.12), 0 8px 10px -6px rgba(36,56,156,0.1);
+  }
+  .shimmer-effect {
+    background: linear-gradient(90deg,rgba(255,255,255,0) 0%,rgba(255,255,255,0.4) 50%,rgba(255,255,255,0) 100%);
+    background-size: 200% 100%;
+    animation: shimmer 3s infinite;
+  }
+  @keyframes shimmer { 0%{background-position:-200% 0} 100%{background-position:200% 0} }
+</style>
+<body class="bg-background text-on-surface min-h-screen flex flex-col pb-0">
+
+<header class="fixed top-0 w-full z-50 bg-surface-bright/80 backdrop-blur-xl border-b border-outline-variant/30 flex justify-between items-center px-container-margin py-stack-sm h-16">
+  <a href="/upgrade" class="text-primary hover:opacity-80 transition-opacity active:scale-95">
+    <span class="material-symbols-outlined">arrow_back</span>
+  </a>
+  <span class="font-headline-md text-headline-md font-bold text-primary" style="font-size:18px">SafeVault AI</span>
+  <span class="material-symbols-outlined text-primary" style="font-variation-settings:'FILL' 1;">verified_user</span>
+</header>
+
+<main class="flex-grow pt-24 pb-6 px-container-margin max-w-lg mx-auto w-full flex flex-col items-center">
+  <div class="text-center mb-stack-lg">
+    <h2 class="font-headline-lg-mobile text-headline-lg-mobile text-on-surface mb-2">Choose the plan that's right for you</h2>
+    <p class="font-body-md text-body-md text-on-surface-variant px-4">Secure your digital sanctuary with our premium AI-powered protection.</p>
+  </div>
+
+  <div class="w-full space-y-gutter mb-stack-lg">
+    <!-- Annual Plan -->
+    <div class="relative group cursor-pointer plan-card-active bg-surface-container-lowest rounded-[24px] p-stack-md border-2 border-primary transition-all duration-300" id="plan-annual" onclick="selectPlan('annual')">
+      <div class="absolute -top-3 left-1/2 -translate-x-1/2 bg-primary text-on-primary text-label-sm font-label-sm px-4 py-1 rounded-full flex items-center gap-1 shadow-md">
+        <span class="material-symbols-outlined text-[14px]" style="font-variation-settings:'FILL' 1;">star</span>
+        BEST VALUE
+      </div>
+      <div class="flex justify-between items-start mb-4 mt-2">
+        <div>
+          <h3 class="font-headline-md text-headline-md text-on-surface">Annual</h3>
+          <p class="font-label-md text-label-md text-on-surface-variant">Billed annually ($89.99/year)</p>
+        </div>
+        <div class="text-right">
+          <div class="font-headline-md text-headline-md text-primary">$7.49<span class="font-body-md font-normal text-on-surface-variant">/mo</span></div>
+          <span class="font-label-sm text-label-sm bg-secondary-container text-on-secondary-container px-2 py-0.5 rounded-full">Save 25%</span>
+        </div>
+      </div>
+      <ul class="space-y-3 mb-2">
+        <li class="flex items-center gap-3 font-body-md text-body-md text-on-surface">
+          <span class="material-symbols-outlined text-secondary" style="font-variation-settings:'FILL' 1;">check_circle</span>
+          Unlimited AI Document Scans
+        </li>
+        <li class="flex items-center gap-3 font-body-md text-body-md text-on-surface">
+          <span class="material-symbols-outlined text-secondary" style="font-variation-settings:'FILL' 1;">check_circle</span>
+          Biometric Multi-Vault Access
+        </li>
+        <li class="flex items-center gap-3 font-body-md text-body-md text-on-surface">
+          <span class="material-symbols-outlined text-secondary" style="font-variation-settings:'FILL' 1;">check_circle</span>
+          Priority 24/7 Security Support
+        </li>
+      </ul>
+      <div class="absolute top-0 right-0 p-4 opacity-10 pointer-events-none">
+        <span class="material-symbols-outlined text-8xl">workspace_premium</span>
+      </div>
+    </div>
+
+    <!-- Monthly Plan -->
+    <div class="relative group cursor-pointer bg-surface-container-lowest rounded-[24px] p-stack-md border border-outline-variant transition-all duration-300 hover:border-primary/50" id="plan-monthly" onclick="selectPlan('monthly')">
+      <div class="flex justify-between items-start mb-4">
+        <div>
+          <h3 class="font-headline-md text-headline-md text-on-surface">Monthly</h3>
+          <p class="font-label-md text-label-md text-on-surface-variant">Billed monthly</p>
+        </div>
+        <div class="text-right">
+          <div class="font-headline-md text-headline-md text-on-surface">$9.99<span class="font-body-md font-normal text-on-surface-variant">/mo</span></div>
+        </div>
+      </div>
+      <ul class="space-y-3">
+        <li class="flex items-center gap-3 font-body-md text-body-md text-on-surface">
+          <span class="material-symbols-outlined text-outline">check_circle</span>
+          Full Vault Encryption
+        </li>
+        <li class="flex items-center gap-3 font-body-md text-body-md text-on-surface">
+          <span class="material-symbols-outlined text-outline">check_circle</span>
+          AI Anomaly Detection
+        </li>
+      </ul>
+    </div>
+  </div>
+
+  <!-- Trust badge -->
+  <div class="flex items-center justify-center gap-2 mb-stack-lg py-3 px-6 bg-surface-container-low rounded-2xl border border-outline-variant/20">
+    <span class="material-symbols-outlined text-secondary text-[20px]" style="font-variation-settings:'FILL' 1;">verified</span>
+    <span class="font-label-md text-label-md text-on-surface-variant">7-day free trial included with all plans</span>
+  </div>
+</main>
+
+<footer class="bg-surface-bright px-container-margin pt-stack-md pb-8 w-full max-w-lg mx-auto space-y-stack-md">
+  <a href="/purchase-success" class="w-full bg-primary text-on-primary py-4 rounded-xl font-label-md font-bold shadow-lg shadow-primary/20 hover:opacity-90 active:scale-95 transition-all flex items-center justify-center gap-2">
+    Continue to Checkout
+    <span class="material-symbols-outlined">arrow_forward</span>
+  </a>
+  <div class="flex flex-col items-center gap-stack-md">
+    <button class="text-primary font-label-md text-label-md hover:underline">Restore Purchases</button>
+    <div class="flex items-center gap-2 text-on-surface-variant py-2">
+      <span class="material-symbols-outlined text-[18px]" style="font-variation-settings:'FILL' 1;">shield</span>
+      <span class="font-label-sm text-label-sm uppercase tracking-wider">Encrypted &amp; Secure Transaction</span>
+    </div>
+  </div>
+  <p class="text-[10px] text-center text-outline leading-relaxed px-4 opacity-60">
+    By subscribing, you agree to our Terms of Service and Privacy Policy. Subscriptions renew automatically unless canceled 24 hours before the end of the period.
+  </p>
+</footer>
+
+<div class="fixed -bottom-24 -left-24 w-64 h-64 bg-primary/5 rounded-full blur-[100px] pointer-events-none -z-10"></div>
+<div class="fixed top-1/4 -right-24 w-96 h-96 bg-secondary/5 rounded-full blur-[120px] pointer-events-none -z-10"></div>
+
+<script>
+  function selectPlan(planId) {
+    const annual = document.getElementById('plan-annual');
+    const monthly = document.getElementById('plan-monthly');
+    if (planId === 'annual') {
+      annual.classList.add('plan-card-active','border-primary');
+      annual.classList.remove('border-outline-variant');
+      monthly.classList.remove('plan-card-active','border-primary');
+      monthly.classList.add('border-outline-variant');
+    } else {
+      monthly.classList.add('plan-card-active','border-primary');
+      monthly.classList.remove('border-outline-variant');
+      annual.classList.remove('plan-card-active','border-primary');
+      annual.classList.add('border-outline-variant');
+    }
+  }
+</script>
+</body>
+</html>

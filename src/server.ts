@@ -137,6 +137,44 @@ app.get('/scan', (req, res) => {
   res.render('scan', { userName: (req.session as any).userName });
 });
 
+// Select Plan
+app.get('/select-plan', (req, res) => {
+  if (!(req.session as any).userId) { res.redirect('/login'); return; }
+  res.render('select-plan', { userName: (req.session as any).userName });
+});
+
+// Purchase Success
+app.get('/purchase-success', (req, res) => {
+  if (!(req.session as any).userId) { res.redirect('/login'); return; }
+  res.render('purchase-success', { userName: (req.session as any).userName });
+});
+
+// Referral Program
+app.get('/referral', (req, res) => {
+  if (!(req.session as any).userId) { res.redirect('/login'); return; }
+  res.render('referral', { userName: (req.session as any).userName });
+});
+
+// Settings & Security
+app.get('/settings', async (req, res) => {
+  const userId = (req.session as any).userId;
+  if (!userId) { res.redirect('/login'); return; }
+  try {
+    const result = await pool.query('SELECT * FROM users WHERE id = $1', [userId]);
+    if (result.rows.length === 0) { req.session.destroy(() => res.redirect('/login')); return; }
+    res.render('settings', { user: result.rows[0], userName: (req.session as any).userName });
+  } catch (err) {
+    console.error('Settings error:', err);
+    res.render('error', { message: 'Could not load settings.' });
+  }
+});
+
+// Verification Success
+app.get('/verification-success', (req, res) => {
+  if (!(req.session as any).userId) { res.redirect('/login'); return; }
+  res.render('verification-success', { userName: (req.session as any).userName });
+});
+
 // Favicon
 app.get('/favicon.ico', (_req, res) => res.status(204).end());
 

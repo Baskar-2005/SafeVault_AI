@@ -110,6 +110,27 @@
   </a>
   <% } %>
 
+  <!-- Quick Links -->
+  <div class="bg-surface-container-lowest rounded-[24px] border border-outline-variant/30 divide-y divide-outline-variant/10">
+    <% [
+      { href: '/settings', icon: 'settings', label: 'Settings & Security', sub: 'Biometric, 2FA, auto-lock' },
+      { href: '/referral', icon: 'card_giftcard', label: 'Referral Program', sub: 'Invite friends, earn Premium' },
+      { href: '/select-plan', icon: 'workspace_premium', label: 'Manage Plan', sub: 'Upgrade or change your plan' },
+      { href: '/verification-success', icon: 'verified_user', label: 'Biometric Verification', sub: 'Demo: identity check flow' }
+    ].forEach(link => { %>
+    <a href="<%= link.href %>" class="flex items-center gap-4 p-4 hover:bg-surface-container-low transition-colors">
+      <div class="w-10 h-10 bg-primary/10 rounded-xl flex items-center justify-center text-primary flex-shrink-0">
+        <span class="material-symbols-outlined text-[20px]"><%= link.icon %></span>
+      </div>
+      <div class="flex-1">
+        <p class="font-label-md font-semibold text-on-surface"><%= link.label %></p>
+        <p class="font-label-sm text-on-surface-variant"><%= link.sub %></p>
+      </div>
+      <span class="material-symbols-outlined text-outline">chevron_right</span>
+    </a>
+    <% }) %>
+  </div>
+
   <!-- Sign Out -->
   <form method="POST" action="/logout">
     <button type="submit"

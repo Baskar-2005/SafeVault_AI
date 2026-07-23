@@ -1,0 +1,201 @@
+<%- include('partials/head', { pageTitle: 'Settings & Security' }) %>
+<style>
+  .glass-card {
+    background:rgba(255,255,255,0.7);
+    backdrop-filter:blur(20px);
+    -webkit-backdrop-filter:blur(20px);
+    border:1px solid rgba(229,231,235,0.5);
+  }
+  .toggle-checkbox:checked + .toggle-label { background-color:#24389c; }
+  .toggle-checkbox:checked + .toggle-label .toggle-dot { transform:translateX(100%); }
+  @keyframes pulse-slow { 0%,100%{opacity:0.1} 50%{opacity:0.3} }
+  .animate-pulse-slow { animation:pulse-slow 3s cubic-bezier(0.4,0,0.6,1) infinite; }
+  -webkit-tap-highlight-color:transparent;
+</style>
+<body class="bg-background text-on-surface min-h-screen pb-32">
+
+<header class="fixed top-0 w-full z-50 bg-surface/70 backdrop-blur-xl shadow-sm flex justify-between items-center px-container-margin py-stack-sm h-16">
+  <div class="flex items-center gap-4">
+    <a href="/profile" class="p-2 rounded-full hover:bg-surface-container transition-colors active:scale-[0.98]">
+      <span class="material-symbols-outlined text-on-surface">arrow_back</span>
+    </a>
+    <h1 class="font-headline-md text-headline-md text-primary font-bold">Settings</h1>
+  </div>
+  <span class="material-symbols-outlined text-primary" style="font-variation-settings:'FILL' 1;">shield_lock</span>
+</header>
+
+<main class="pt-24 px-container-margin space-y-stack-lg max-w-2xl mx-auto">
+
+  <!-- User Profile Header -->
+  <section class="relative overflow-hidden glass-card rounded-[24px] p-6 flex items-center gap-6 shadow-sm">
+    <div class="absolute -right-4 -top-4 w-32 h-32 bg-primary/5 rounded-full blur-3xl animate-pulse-slow"></div>
+    <div class="relative w-16 h-16 rounded-2xl bg-primary-container flex items-center justify-center border-2 border-white shadow-md">
+      <span class="material-symbols-outlined text-on-primary-container text-[32px]" style="font-variation-settings:'FILL' 1;">person</span>
+    </div>
+    <div class="flex-1 space-y-2">
+      <div class="flex items-center gap-2 flex-wrap">
+        <h2 class="font-headline-md text-headline-md text-on-surface"><%= userName %></h2>
+        <div class="bg-secondary-container/20 text-on-secondary-container px-2 py-0.5 rounded-full text-[10px] font-bold uppercase tracking-wider border border-secondary-container/30">
+          <% if (user && user.plan === 'premium') { %>Premium<% } else { %>Free<% } %>
+        </div>
+      </div>
+      <div class="flex items-center gap-1.5 text-primary">
+        <span class="material-symbols-outlined text-[18px]" style="font-variation-settings:'FILL' 1;">verified_user</span>
+        <span class="font-label-sm text-label-sm font-semibold">Security Level: High</span>
+      </div>
+    </div>
+  </section>
+
+  <!-- Security Section -->
+  <section class="space-y-stack-md">
+    <h3 class="font-label-md text-label-md text-on-surface-variant px-1 font-bold uppercase tracking-widest">Security Priorities</h3>
+    <div class="glass-card rounded-[24px] divide-y divide-outline-variant/30 shadow-sm">
+      <!-- Biometric Toggle -->
+      <div class="p-5 flex items-center justify-between hover:bg-surface-container/30 transition-colors cursor-pointer">
+        <div class="flex items-center gap-4">
+          <div class="w-10 h-10 rounded-xl bg-primary-container/10 flex items-center justify-center text-primary">
+            <span class="material-symbols-outlined">face</span>
+          </div>
+          <div>
+            <p class="font-body-md text-body-md font-semibold">Biometric Login</p>
+            <p class="text-[12px] text-on-surface-variant">Use FaceID or Fingerprint</p>
+          </div>
+        </div>
+        <label class="relative inline-flex items-center cursor-pointer">
+          <input type="checkbox" checked class="sr-only toggle-checkbox"/>
+          <div class="toggle-label w-11 h-6 bg-primary rounded-full transition-colors duration-200 relative">
+            <div class="toggle-dot absolute left-0.5 top-0.5 bg-white w-5 h-5 rounded-full shadow transition-transform duration-200 translate-x-full"></div>
+          </div>
+        </label>
+      </div>
+      <!-- Encryption Key -->
+      <button class="w-full p-5 flex items-center justify-between hover:bg-surface-container/30 transition-all active:scale-[0.98]">
+        <div class="flex items-center gap-4 text-left">
+          <div class="w-10 h-10 rounded-xl bg-primary-container/10 flex items-center justify-center text-primary">
+            <span class="material-symbols-outlined">key</span>
+          </div>
+          <div>
+            <p class="font-body-md text-body-md font-semibold">Master Encryption Key</p>
+            <p class="text-[12px] text-on-surface-variant">Manage your recovery phrase</p>
+          </div>
+        </div>
+        <span class="material-symbols-outlined text-outline">chevron_right</span>
+      </button>
+      <!-- 2FA -->
+      <button class="w-full p-5 flex items-center justify-between hover:bg-surface-container/30 transition-all active:scale-[0.98]">
+        <div class="flex items-center gap-4 text-left">
+          <div class="w-10 h-10 rounded-xl bg-primary-container/10 flex items-center justify-center text-primary">
+            <span class="material-symbols-outlined">security_update_good</span>
+          </div>
+          <div>
+            <p class="font-body-md text-body-md font-semibold">Two-Factor Authentication</p>
+            <p class="text-[12px] text-secondary font-medium">Status: Active</p>
+          </div>
+        </div>
+        <span class="material-symbols-outlined text-outline">chevron_right</span>
+      </button>
+    </div>
+  </section>
+
+  <!-- Vault Preferences -->
+  <section class="space-y-stack-md">
+    <h3 class="font-label-md text-label-md text-on-surface-variant px-1 font-bold uppercase tracking-widest">Vault Preferences</h3>
+    <div class="glass-card rounded-[24px] divide-y divide-outline-variant/30 shadow-sm">
+      <!-- Auto-Lock -->
+      <div class="p-5 flex items-center justify-between">
+        <div class="flex items-center gap-4">
+          <div class="w-10 h-10 rounded-xl bg-surface-container flex items-center justify-center text-on-surface-variant">
+            <span class="material-symbols-outlined">timer</span>
+          </div>
+          <div>
+            <p class="font-body-md text-body-md font-semibold">Auto-Lock Timer</p>
+            <p class="text-[12px] text-on-surface-variant">Lock after 5 minutes of inactivity</p>
+          </div>
+        </div>
+        <span class="font-label-md text-label-md text-primary font-bold">5m</span>
+      </div>
+      <!-- Self-Destruct -->
+      <div class="p-5 flex items-center justify-between bg-error-container/5">
+        <div class="flex items-center gap-4">
+          <div class="w-10 h-10 rounded-xl bg-error/10 flex items-center justify-center text-error">
+            <span class="material-symbols-outlined">dangerous</span>
+          </div>
+          <div>
+            <p class="font-body-md text-body-md font-semibold text-error">Self-Destruct Mode</p>
+            <p class="text-[12px] text-on-surface-variant">Wipe data after 10 failed attempts</p>
+          </div>
+        </div>
+        <label class="relative inline-flex items-center cursor-pointer">
+          <input type="checkbox" class="sr-only toggle-checkbox"/>
+          <div class="toggle-label w-11 h-6 bg-surface-container-highest rounded-full transition-colors duration-200 relative">
+            <div class="toggle-dot absolute left-0.5 top-0.5 bg-white w-5 h-5 rounded-full shadow transition-transform duration-200"></div>
+          </div>
+        </label>
+      </div>
+    </div>
+  </section>
+
+  <!-- App Settings -->
+  <section class="space-y-stack-md">
+    <h3 class="font-label-md text-label-md text-on-surface-variant px-1 font-bold uppercase tracking-widest">App Settings</h3>
+    <div class="grid grid-cols-2 gap-4">
+      <% [
+        { icon: 'notifications', label: 'Notifications', sub: 'Security alerts' },
+        { icon: 'palette', label: 'Appearance', sub: 'System default' }
+      ].forEach(s => { %>
+      <button class="glass-card rounded-[24px] p-5 flex flex-col gap-3 items-start hover:bg-surface-container/30 transition-all active:scale-[0.95]">
+        <div class="w-10 h-10 rounded-xl bg-primary-container/10 flex items-center justify-center text-primary">
+          <span class="material-symbols-outlined"><%= s.icon %></span>
+        </div>
+        <div class="text-left">
+          <p class="font-body-md text-body-md font-semibold"><%= s.label %></p>
+          <p class="text-[12px] text-on-surface-variant"><%= s.sub %></p>
+        </div>
+      </button>
+      <% }) %>
+    </div>
+  </section>
+
+  <!-- Support & Legal -->
+  <section class="space-y-stack-md">
+    <h3 class="font-label-md text-label-md text-on-surface-variant px-1 font-bold uppercase tracking-widest">Support &amp; Legal</h3>
+    <div class="glass-card rounded-[24px] divide-y divide-outline-variant/30 shadow-sm mb-6">
+      <button class="w-full p-5 flex items-center justify-between hover:bg-surface-container/30 transition-colors">
+        <div class="flex items-center gap-4">
+          <span class="material-symbols-outlined text-on-surface-variant">help</span>
+          <span class="font-body-md text-body-md">Help Center</span>
+        </div>
+        <span class="material-symbols-outlined text-outline">open_in_new</span>
+      </button>
+      <button class="w-full p-5 flex items-center justify-between hover:bg-surface-container/30 transition-colors">
+        <div class="flex items-center gap-4">
+          <span class="material-symbols-outlined text-on-surface-variant">policy</span>
+          <span class="font-body-md text-body-md">Privacy Policy</span>
+        </div>
+        <span class="material-symbols-outlined text-outline">chevron_right</span>
+      </button>
+    </div>
+    <!-- Logout -->
+    <a href="/logout" class="w-full py-5 rounded-[24px] border border-error/20 bg-error/5 text-error font-bold flex items-center justify-center gap-2 hover:bg-error/10 transition-colors active:scale-[0.98]">
+      <span class="material-symbols-outlined">logout</span>
+      Sign Out
+    </a>
+    <div class="text-center pt-4 pb-8">
+      <p class="text-[11px] text-outline uppercase tracking-[0.2em] font-bold">SafeVault AI v1.0.0 (Stable)</p>
+      <p class="text-[10px] text-outline-variant mt-1">Institutional-Grade Encryption Engaged</p>
+    </div>
+  </section>
+</main>
+
+<%- include('partials/nav', { activePage: 'settings' }) %>
+
+<script>
+  document.querySelectorAll('.toggle-checkbox').forEach(toggle => {
+    toggle.addEventListener('change', function() {
+      const parent = this.closest('.p-5');
+      if (parent) parent.style.backgroundColor = this.checked ? 'rgba(36,56,156,0.03)' : 'transparent';
+    });
+  });
+</script>
+</body>
+</html>
